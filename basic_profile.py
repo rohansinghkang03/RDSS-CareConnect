@@ -69,7 +69,7 @@ def screen(sender,state):
         return show_buddy(sender)
     if state=='basic_menu':return show(sender)
     if state=='basic_name':return 'What would you like us to call you? 💜\n\nUse a name or nickname. It will appear to potential Support Buddy connections. Leave out phone numbers and contact details.'
-    if state=='basic_languages':return 'Which languages are you comfortable chatting in with another caregiver?\n\n1. English\n2. Mandarin\n3. Malay\n4. Tamil\n5. Other (please specify which languages, and type all of them)\n\nChoose several, such as 1, 3, or type the language names. This is separate from the language CareConnect uses.'
+    if state=='basic_languages':return 'Choose one or more numbers, separated by commas, or type all the languages.\n\nWhich languages are you comfortable chatting in with another caregiver?\n\n1. English\n2. Mandarin\n3. Malay\n4. Tamil\n5. Other (please specify which languages, and type all of them)\n\nChoose several, such as 1, 3, or type the language names. This is separate from the language CareConnect uses.'
     if state=='basic_other':return 'Please specify which languages, and type all of them.\n\nInclude every language you are comfortable using, for example English, Malay, Hindi. This replaces your current buddy chat language selection.'
     if not row:return 'Your draft expired. Type profile to start again.'
     protect(row['display_name'],row['chat_languages'])

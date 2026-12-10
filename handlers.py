@@ -117,19 +117,31 @@ CONSENT_TEXT = (
 )
 
 
+def registration_fields():
+    from community_experience import normalise_choices
+    return normalise_choices()
+
+
+def registration_menu_number():
+    from community_experience import enabled
+    return '3' if enabled() else '4'
+
+
 def registration_prompt(step):
     prompt = REGISTRATION_QUESTIONS[step]
+    if step in MULTI_SELECT_FIELDS:
+        prompt += "\n\nChoose one or more numbers, separated by commas. Example: 1, 2. You can also type your answer."
+    elif step in REGISTRATION_OPTIONS:
+        prompt += "\n\nChoose one option, or type your answer."
     if step in REGISTRATION_OPTIONS:
         prompt += "\n\n" + "\n".join(
             number + ". " + label for number, label in REGISTRATION_OPTIONS[step].items()
         )
-    if step in MULTI_SELECT_FIELDS:
-        prompt += "\n\nChoose one or more numbers, separated by commas or spaces. Example: 1,2"
     return prompt + "\n\nType 'menu' to pause, or 'cancel' to cancel this draft."
 
 
 def next_registration_step(draft):
-    for step, field, _ in REGISTRATION_FIELDS:
+    for step, field, _ in registration_fields():
         value = draft.get(field)
         if field in ('full_name','display_name','introduction'):
             protect(value)
@@ -154,9 +166,9 @@ def registration_review(sender):
         draft=get_support_buddy_draft(sender)
     if not draft:
         reset_user(sender)
-        return caregiver_message(sender, "No registration draft found. Type 'menu' and choose 4 to begin.")
+        return caregiver_message(sender, "No registration draft found. Type 'menu' and choose "+registration_menu_number()+" to begin.")
     lines = ["Review your Support Buddy application", ""]
-    for _, field, label in REGISTRATION_FIELDS:
+    for _, field, label in registration_fields():
         value = draft.get(field)
         if field in ('full_name','display_name','introduction'):
             protect(value)
@@ -224,17 +236,18 @@ def application_status_reply(sender):
         reply = "Your Support Buddy Application 💜\n\nStatus: " + label
         reply += "\nSubmitted: " + format_sgt_timestamp(application["submitted_at"])
 
+        from community_experience import enabled as community_enabled
         if application["verification_required"]:
-            reply += "\nExtra verification: " + (
+            reply += ("\nRDSS verification: " if community_enabled() else "\nExtra verification: ") + (
                 "Complete"
                 if application.get("verified_at")
-                else "Required for non-RDSS members"
+                else ("Awaiting verification" if community_enabled() else "Required for non-RDSS members")
             )
 
         if get_support_buddy_draft(sender):
             reply += (
                 "\n\nYou also have an unfinished draft. "
-                "Type 'menu' and choose 4 to resume."
+                "Type 'menu' and choose "+('3' if community_enabled() else '4')+" to resume."
             )
 
         return caregiver_message(
@@ -247,13 +260,13 @@ def application_status_reply(sender):
         return caregiver_message(sender, (
             "Your Support Buddy application is still a draft. 💜\n\n"
             "It hasn't been submitted to RDSS yet.\n\n"
-            "Type 'menu', then choose 4 to continue."
+            "Type 'menu', then choose "+registration_menu_number()+" to continue."
         ))
 
     return caregiver_message(sender, (
         "You haven't submitted a Support Buddy application yet. 💜\n\n"
         "If you'd like to support another caregiver, "
-        "type 'menu' and choose 4 to begin."
+        "type 'menu' and choose "+registration_menu_number()+" to begin."
     ))
 
 
@@ -265,6 +278,8 @@ def begin_registration(sender):
         return application_status_reply(sender)
     track_usage_safely(sender, "buddy_application_started")
     start_support_buddy_draft(sender)
+    from community_experience import enabled as community_enabled
+    if community_enabled():update_support_buddy_draft(sender,rdss_member='Not collected',verification_required=1)
     draft = get_support_buddy_draft(sender)
     from basic_profile import enabled as basic_enabled,get as get_basic
     if draft and basic_enabled() and get_basic(sender):
@@ -279,12 +294,14 @@ def begin_registration(sender):
 
 
 def admin_menu_reply():
+    from community_experience import enabled as community_enabled
+    extra="\n5. Manage Support Buddies" if community_enabled() else ''
     return (
         "RDSS Admin Panel 💜\n\n"
         "1. View pending applications\n"
         "2. Application summary\n"
         "3. Log out\n"
-        "4. Download statistics (Excel)\n\n"
+        "4. Download statistics (Excel)\n"+extra+"\n\n"
         "Reply with a number. Type 'menu' to return here."
     )
 
@@ -297,12 +314,11 @@ def admin_application_list(sender=None):
         return "No pending Support Buddy applications.\n\n" + admin_menu_reply()
 
     lines = ["Pending Support Buddy applications", ""]
+    from community_experience import enabled as community_enabled
     for index, application in enumerate(applications, 1):
         member_label = "RDSS member" if application["rdss_member"] == "Yes" else "Non-member"
         verification = " · verification needed" if application["verification_required"] and not application["verified_at"] else ""
-        lines.append(
-            f"{index}. {application['full_name']} — {member_label}{verification}"
-        )
+        lines.append(f"{index}. {application['full_name']}" + (verification if community_enabled() else f" — {member_label}{verification}"))
     lines += ["", "Reply with an application number to open it.", "Type 'menu' to return to the admin menu."]
     return "\n".join(lines)
 
@@ -368,6 +384,10 @@ def admin_application_detail(application_id):
     status_lines=[line for line in lines if line.startswith(('Status:', 'Verified by', 'Verification:'))]
     actions=[line for line in lines if re.match(r'^[1-5]\. ',line)]
     details=[line for line in lines[2:] if line not in status_lines and line not in actions and line.strip() and not line.startswith('For approval,')]
+    from community_experience import enabled as community_enabled
+    if community_enabled():
+        details=[line for line in details if not line.startswith('RDSS member:')]
+        details.insert(2,'Verification phone: +'+application['sender'])
     return "\n".join(['Support Buddy application',*status_lines,'',*actions,'Choose the number shown to make a decision.','',*details])
 
 
@@ -486,6 +506,13 @@ def handle_admin_message(sender, text, state):
             update_user(sender,state='admin_menu')
             return reply
 
+    from community_experience import enabled as community_enabled
+    if community_enabled():
+        from admin_buddies import handle as handle_admin_buddies,listing
+        if state=='admin_menu' and command in {'5','manage buddies','manage support buddies','remove support buddy'}:return listing(sender)
+        reply=handle_admin_buddies(sender,text,state)
+        if reply is not None:return reply
+
     if state == "admin_menu":
         if command == "1":
             applications, _, _ = list_admin_applications("pending", 1, 25)
@@ -602,7 +629,7 @@ def handle_registration(sender, text, state):
         draft=get_support_buddy_draft(sender)
     if draft is None:
         reset_user(sender)
-        return "No registration draft found. Type 'menu' and choose 4 to begin."
+        return "No registration draft found. Type 'menu' and choose "+registration_menu_number()+" to begin."
     if command == "cancel":
         update_user(sender, state="buddy_registration_cancel")
         return "Cancel this draft? Your saved draft answers will be deleted.\n\n1. Yes, cancel\n2. Keep my draft"
@@ -629,7 +656,7 @@ def handle_registration(sender, text, state):
         if answer == "2":
             update_user(sender, state="buddy_registration_edit")
             return "Which answer would you like to edit?\n\n" + "\n".join(
-                str(i) + ". " + label for i, (_, _, label) in enumerate(REGISTRATION_FIELDS, 1)
+                str(i) + ". " + label for i, (_, _, label) in enumerate(registration_fields(), 1)
             ) + "\n0. Back to review"
         if answer == "3":
             return handle_registration(sender, "cancel", state)
@@ -652,7 +679,7 @@ def handle_registration(sender, text, state):
     if state == "buddy_registration_edit":
         if answer == "0":
             return registration_destination(sender, "review")
-        choices = {str(i): step for i, (step, _, _) in enumerate(REGISTRATION_FIELDS, 1)}
+        choices = {str(i): step for i, (step, _, _) in enumerate(registration_fields(), 1)}
         if answer not in choices:
             return "Please choose an answer from 1 to 9, or 0 to return to review."
         step = choices[answer]
@@ -660,10 +687,14 @@ def handle_registration(sender, text, state):
         if basic_enabled() and step in {'display_name','languages'}:return begin(sender,'volunteer')
         update_user(sender, state="buddy_registration_edit_" + step)
         return registration_prompt(step)
+    from community_experience import enabled as community_enabled
+    if community_enabled() and state in {'buddy_registration_rdss','buddy_registration_edit_rdss'}:
+        update_support_buddy_draft(sender,rdss_member='Not collected',verification_required=1)
+        return registration_destination(sender,next_registration_step(get_support_buddy_draft(sender)))
     editing = state.startswith("buddy_registration_edit_")
     prefix = "buddy_registration_edit_" if editing else "buddy_registration_"
     step = state[len(prefix):]
-    fields = {item[0]: item[1] for item in REGISTRATION_FIELDS}
+    fields = {item[0]: item[1] for item in registration_fields()}
     if step not in fields:
         return registration_destination(sender, next_registration_step(draft))
     if step in REGISTRATION_OPTIONS:
@@ -1007,7 +1038,9 @@ def caregiver_message(sender, message, required_text=None):
 def profiling_consent_text():
     from basic_profile import enabled as basic_enabled
     if basic_enabled():
-        return PROFILING_CONSENT_PROMPT.replace('choose 6 (My profile), then 3 (Withdraw permission)', 'choose 6 (My profile), then 4 (AI profile and privacy settings), then 3 (Withdraw permission)')
+        from community_experience import enabled as community_enabled
+        choice='5' if community_enabled() else '6'
+        return PROFILING_CONSENT_PROMPT.replace('choose 6 (My profile), then 3 (Withdraw permission)', 'choose '+choice+' (My profile), then 4 (AI profile and privacy settings), then 3 (Withdraw permission)')
     return PROFILING_CONSENT_PROMPT
 
 
@@ -1015,7 +1048,8 @@ def show_careconnect_menu(sender):
     track_usage_safely(sender, "main_menu_opened")
     from conversation_context import current
     from match_chat_store import enabled
-    message=MAIN_MENU_MESSAGE
+    from community_experience import enabled as community_enabled,MENU
+    message=MENU if community_enabled() else MAIN_MENU_MESSAGE
     from basic_profile import enabled as basic_enabled,get
     if basic_enabled():
         profile=get(sender)
@@ -1270,6 +1304,9 @@ def handle_message(sender, text):
     with conversation(language,get_style(sender,language)) as turn:
         try:
             routed,reply=prepare(sender,text,user)
+            from community_experience import enabled as community_enabled,DISPLAY_TO_LEGACY
+            if community_enabled() and user['state']=='main_menu' and text.strip().rstrip(' .,!') in DISPLAY_TO_LEGACY:
+                routed=DISPLAY_TO_LEGACY[text.strip().rstrip(' .,!')]
             if reply is None:reply=_handle_message(sender,routed)
         except (PermissionError, ValueError):
             reply=caregiver_message(sender,"That action is no longer available. Type 'profile' to view your profile or 'menu' for the main menu. 💜")
@@ -1310,6 +1347,13 @@ def _handle_message(sender, text):
             return screen(sender,int(state.rsplit('_',1)[1]))
         if text in {'2','next buddy'}:return show_next_match(sender)
         if text not in {'menu','back','profile','status','my status','language','resources','help'}:return current_existing_match(sender,state)
+
+    from connection_feedback import handle as handle_feedback
+    feedback_reply=handle_feedback(sender,original_text,state)
+    if feedback_reply is not None:return feedback_reply
+    from resources import handle as handle_resources
+    resources_reply=handle_resources(sender,original_text,state)
+    if resources_reply is not None:return resources_reply
 
     from buddy_profile import handle as handle_buddy_profile
     buddy_profile_reply=handle_buddy_profile(sender,original_text,state)
@@ -1416,6 +1460,10 @@ def _handle_message(sender, text):
         elif latest_request["status"] == "declined":
             return buddy_unavailable_reply(sender)
 
+    from community_experience import enabled as community_enabled,talk
+    if community_enabled() and state in {'match_pending','matched','buddy_unavailable'} and not text.isdigit() and text not in {'menu','back','profile','language','my status','help','resources','ai chat'}:
+        return talk(sender,original_text)
+
     if state == "buddy_unavailable":
         if text in ("1", "2"):
             # Reuse the existing Find a Buddy and AI entry points below.
@@ -1460,12 +1508,16 @@ def _handle_message(sender, text):
             intent = interpret_main_menu_intent(original_text)
 
             if intent == "CLARIFY":
+                from community_experience import enabled as community_enabled,talk
+                if community_enabled():return talk(sender,original_text)
                 return main_menu_clarification(sender)
 
             if intent in ("1", "2", "3", "4", "5", "6", "7", "8"):
                 text = intent
 
             else:
+                from community_experience import enabled as community_enabled,talk
+                if community_enabled():return talk(sender,original_text)
                 language = get_matching_language_example(sender)
                 message = (
                     "I'm not quite sure what you're looking for. "
@@ -1510,6 +1562,10 @@ def _handle_message(sender, text):
             return message
 
         elif text == "2":
+            from community_experience import enabled as community_enabled
+            if community_enabled():
+                update_user(sender,state='ai_chat')
+                return "I'm here with you. 💜 Tell me what's on your mind. You can keep talking here while waiting for a buddy. Type 'menu' whenever you want the options."
             update_user(
                 sender,
                 state="ai_chat"
@@ -1538,6 +1594,11 @@ def _handle_message(sender, text):
             return message
 
         elif text == "3":
+            from community_experience import enabled as community_enabled
+            if community_enabled() and not original_text.isdigit():
+                from resources import search
+                update_user(sender,state='resources_menu')
+                return search(original_text)
             update_user(
                 sender,
                 state="resources_menu"

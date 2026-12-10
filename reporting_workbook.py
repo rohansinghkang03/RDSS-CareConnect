@@ -64,6 +64,9 @@ class Book:
         if sheet=='Caregiver summary' and rownum>228:
             exemplar=self.cells.get((sheet,re.sub(r'\d+','9',address)))
             if exemplar is not None and exemplar.get('s'):c.set('s',exemplar.get('s'))
+        if sheet=='Connection feedback' and rownum>207:
+            exemplar=self.cells.get((sheet,re.sub(r'\d+','7',address)))
+            if exemplar is not None and exemplar.get('s'):c.set('s',exemplar.get('s'))
         if sheet=='AI usage' and rownum>30:
             exemplar=self.cells.get((sheet,re.sub(r'\d+','8',address)))
             if exemplar is not None and exemplar.get('s'):c.set('s',exemplar.get('s'))
@@ -250,7 +253,29 @@ class Book:
             for name,data in self.parts.items():z.writestr(name,data)
 
 def build_report(data,path):
-    book=Book(Path(__file__).parent/'report_templates'/'CareConnectStatistics_Template.xlsx')
+    from community_experience import enabled as community_enabled
+    template='CareConnectStatistics_Community.xlsx' if community_enabled() else 'CareConnectStatistics_Template.xlsx'
+    book=Book(Path(__file__).parent/'report_templates'/template)
+    if community_enabled():
+        for i,row in enumerate(data.get('feedback',[]),7):
+            values=list(row);values[2]={'caregiver':'Caregiver','support_buddy':'Support Buddy'}.get(values[2],values[2]);book.row('Connection feedback',i,values)
+            cell=book.cell('Connection feedback','G'+str(i))
+            xml_row=next(r for r in book.sheets['Connection feedback'].find(tag('sheetData')) if r.get('r')==str(i))
+            import unicodedata
+            lines=sum(max(1,math.ceil(sum(2 if unicodedata.east_asian_width(ch) in {'W','F'} else 1 for ch in line)/70)) for line in str(row[-1] or '').split('\n'))
+            xml_row.set('ht',str(min(409,max(14,14*lines))));xml_row.set('customHeight','1')
+        feedback_end=max(207,6+len(data.get('feedback',[])))
+        for name,raw in list(book.parts.items()):
+            if name.startswith('xl/tables/') and name.endswith('.xml'):
+                root=E.fromstring(raw)
+                if root.get('displayName')=='ConnectionFeedbackTable':
+                    root.set('ref','B6:G'+str(feedback_end))
+                    af=root.find(tag('autoFilter'))
+                    if af is not None:af.set('ref','B6:G'+str(feedback_end))
+                    book.parts[name]=E.tostring(root,encoding='utf-8',xml_declaration=True)
+        dimension=book.sheets['Connection feedback'].find(tag('dimension'))
+        if dimension is not None:dimension.set('ref','A1:G'+str(feedback_end))
+        book.set('Connection feedback','B5','All retained feedback, independent of the statistics date range. Filter the Submitted (SGT) column to select dates.')
     start,end=data['start'],data['end'];days=(end-start).days+1
     book.row('Controls',8,['Report start',start]);book.set('Controls','C9',end);book.set('Controls','C10',data['generated'])
     book.set('Dashboard','B4',f'{start:%d %b %Y} to {end:%d %b %Y}. Snapshot generated in Singapore time.')

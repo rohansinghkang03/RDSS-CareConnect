@@ -41,5 +41,6 @@ phase4_backups/
 # Reports contain linked caregiver information; never commit generated exports.
 CareConnectStatistics_*.xlsx
 !report_templates/CareConnectStatistics_Template.xlsx
+!report_templates/CareConnectStatistics_Community.xlsx
 *.inspect.ndjson
 reporting_test_manifests/

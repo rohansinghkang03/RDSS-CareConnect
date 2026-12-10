@@ -15,15 +15,19 @@ def _blocked(sender):
 def send(sender,reply):
     from match_chat import ChatReply
     if not isinstance(reply,ChatReply):return whatsapp.send_message(sender,reply)
+    from connection_feedback import prompt,delivered
+    feedback_line=prompt(sender,reply.request_id)
     body=str(reply)
-    if len(body)>1024:
+    if len(body+feedback_line)>1024:
         # The explanatory text contains no contact URL. Recheck after sending it,
         # so withdrawal during this separate network operation prevents release.
         try:status=store.inspect(sender,reply.request_id)
         except (PermissionError,ValueError):return _blocked(sender)
         if status['state']!='ready':return _blocked(sender)
         whatsapp.send_message(sender,body)
-        body="Your match chat is ready. Tap the button to open WhatsApp.\n\nYou can type these other commands too:\n'my chats' — Your connections\n'menu' — Main menu"
+        from handlers import caregiver_message
+        body=caregiver_message(sender,"Your match chat is ready. Tap the button to open WhatsApp.\n\nYou can type these other commands too:\n'my chats' — Your connections\n'menu' — Main menu")
+    body+=feedback_line
     try:identifier,url=store.authorize_delivery(sender,reply.request_id)
     except (PermissionError,ValueError):return _blocked(sender)
     try:
@@ -42,4 +46,6 @@ def send(sender,reply):
     except Exception:
         _record(identifier,'unknown');raise
     _record(identifier,'accepted',provider)
+    try:delivered(sender,reply.request_id)
+    except Exception:log.warning('Feedback invitation unavailable; no private details logged')
     return provider

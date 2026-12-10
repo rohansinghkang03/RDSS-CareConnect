@@ -72,7 +72,7 @@ def handle(sender,text,state):
             from connection_requests import begin
             return begin(sender)
         if cmd in {'menu','profile','language','status','my status','help','ai chat','resources'}:return None
-        return 'Reply 1 to prepare a request or 2 to return to the buddy list. Nothing has been sent.'
+        return None
     if state=='buddy_directory':
         cmd={'show me more buddies':'more','next page':'more','show more':'more','lagi':'more','seterusnya':'more','下一页':'more','下一頁':'more','previous page':'previous','上一页':'previous','上一頁':'previous','change my preferences':'preferences'}.get(cmd,cmd)
         if cmd=='preferences':return preferences(sender)

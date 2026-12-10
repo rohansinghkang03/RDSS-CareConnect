@@ -90,6 +90,8 @@ def snapshot(start,end, excluded=()):
                   WHERE c.status='granted' AND c.consent_version='careconnect-profiling-v2-reports' ''')
                 fields=[r for r in fields if r[0] in ids]
                 permission_versions=query("SELECT p.report_id,c.consent_epoch FROM caregiver_profiling_consent c JOIN reporting_people p ON p.sender=c.sender WHERE c.status='granted' AND c.consent_version='careconnect-profiling-v2-reports'")
+                from community_experience import enabled as community_enabled
+                feedback=query("SELECT f.id,f.connection_ref,f.role,p.report_id,f.submitted_at,f.feedback FROM connection_feedback f LEFT JOIN reporting_people p ON p.sender=f.sender WHERE f.submitted_at IS NOT NULL ORDER BY f.submitted_at,f.id") if community_enabled() else []
                 requests=query('SELECT requester,status,created_at FROM match_requests')
                 applications=query('SELECT sender,status,submitted_at FROM support_buddy_applications WHERE submitted_at IS NOT NULL')
                 approved={r[0] for r in query("SELECT sender FROM support_buddy_applications WHERE status='approved' AND consent=1 AND submitted_at IS NOT NULL AND (verification_required=0 OR verified_at IS NOT NULL)")}
@@ -211,7 +213,7 @@ def snapshot(start,end, excluded=()):
     if invalid_dates:
         warnings.append(f'{invalid_dates} legacy request/application records have unreadable dates and were excluded from period totals.')
     if omitted_fields:warnings.append(f'{omitted_fields} legacy profile fields failed export privacy validation and were omitted.')
-    return dict(start=start,end=end,previous=previous,generated=generated,coverage=coverage['coverage_start'],daily=daily,periods=periods,
+    return dict(feedback=feedback,start=start,end=end,previous=previous,generated=generated,coverage=coverage['coverage_start'],daily=daily,periods=periods,
                 heat=heatmap(heat),buddy_heat=heatmap(heat_buddy),categories=categories,ai=ai,billing=billing,caregivers=caregivers,warnings=warnings,
                 permissions={person:epoch for person,epoch in permission_versions if person in {r[0] for r in caregivers}},fields=fields,synthetic=synthetic)
 

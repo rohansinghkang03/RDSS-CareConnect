@@ -25,7 +25,7 @@ def organize(sender,reply,state):
         line=raw.strip()
         if re.match(r'^(?:Type|Taip) ',line) and re.search(COMMAND,line):
             found=re.findall(COMMAND,line)
-            if found and found[0] not in {"'menu'","'back'","'profile'","'status'","'my status'","'notifications off'","'notifications on'","'language'"}:
+            if found and not (context and context.get('urgent_reply')) and found[0] not in {"'menu'","'back'","'profile'","'status'","'my status'","'notifications off'","'notifications on'","'language'"}:
                 primary.append(raw)
             else:discovered.extend(found)
             continue
@@ -94,11 +94,16 @@ def organize(sender,reply,state):
         commands=commands[:2]+[('help','More commands')]
     # Conversational guidance only on non-sensitive choice screens.
     if re.search(r'^\s*[1-9][.]',body,re.M):
+        from community_experience import enabled as community_enabled
+        first_choice=re.search(r'(?m)^[ \t]*[1-9][.]',body)
+        already_guided=community_enabled() and bool(re.search(r'(?im)^(?:Choose|Select|Reply with|Tell me) ',body[:first_choice.start()]))
         sensitive=state in {'basic_review','profiling_consent','profile_review','profile_review_confirm','profile_withdraw_confirm','buddy_registration_consent','buddy_registration_cancel','confirm_match','match_request_review','buddy_profile_confirm','buddy_contact_consent'} or state.startswith(('admin_review_','contact_share_'))
         private_admin=state.startswith(('admin_pin','admin_note_','admin_verify_'))
-        if not sensitive and not private_admin:
+        if not sensitive and not private_admin and not already_guided:
             invitation="Choose a number, or tell me what you need."
             if invitation not in body:body=re.sub(r'(?m)^(?=[ \t]*[1-9][.])',lambda _:invitation+'\n\n',body,count=1)
+        elif community_enabled() and sensitive and not already_guided:
+            body=re.sub(r'(?m)^(?=[ \t]*[1-9][.])',lambda _:"Choose one number to confirm your choice.\n\n",body,count=1)
     # Restore protected values exactly; never rewrite a caregiver's saved wording.
     for marker,value in placeholders.items():body=body.replace(marker,value)
     return body+"\n\nYou can type these other commands too:\n"+'\n'.join("'"+key+"' — "+label for key,label in commands)

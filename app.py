@@ -151,8 +151,14 @@ def health():
                 basic_enabled=os.getenv('BASIC_PROFILE_ENABLED','').lower()=='true'
                 cur.execute("SELECT to_regclass('basic_profiles') IS NOT NULL AND to_regclass('basic_profile_drafts') IS NOT NULL AND to_regclass('buddy_list_sessions') IS NOT NULL AND to_regclass('admin_login_prompts') IS NOT NULL")
                 basic_ready=(cur.fetchone()[0] and connection_updates) if basic_enabled else True
+                community_enabled=os.getenv('COMMUNITY_EXPERIENCE_ENABLED','').lower()=='true'
+                cur.execute("SELECT to_regclass('connection_feedback') IS NOT NULL AND to_regclass('admin_buddy_removal_drafts') IS NOT NULL AND to_regclass('admin_buddy_removals') IS NOT NULL")
+                community_ready=(cur.fetchone()[0] and basic_enabled and connection_updates) if community_enabled else True
+        ready=ready and community_ready
         ready=ready and basic_ready
         ready=ready and (Path(__file__).parent/'report_templates'/'CareConnectStatistics_Template.xlsx').is_file()
+        if community_enabled:
+            ready=ready and (Path(__file__).parent/'report_templates'/'CareConnectStatistics_Community.xlsx').is_file()
         return {'status':'ok' if ready and conversation_ready and chat_ready and alerts_ready and connection_updates_ready else 'unavailable',
                 'reporting':'ready' if ready else 'unavailable',
                 'conversation':'ready' if conversation_ready else 'unavailable',

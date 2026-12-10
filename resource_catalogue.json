@@ -1,0 +1,1733 @@
+{
+  "source": "RDSS Resources Hub_SUSS.html",
+  "items": [
+    {
+      "kind": "res",
+      "stage": "Diagnosis / Any age",
+      "tags": [
+        "Diagnosis",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Rare Disorders Society (Singapore) (RDSS) – Register With Us",
+      "cat": "Rare disease community / navigation",
+      "what": "Rare disease community connection, information and access to RDSS programmes and eligible support.",
+      "elig": "RDSS registration page states that beneficiaries must have a diagnosed rare disease; confirm current policy with RDSS for undiagnosed families.",
+      "how": "Complete the registration form and submit the diagnosis report as instructed.",
+      "links": [
+        "https://rdss.org.sg/as-member/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Diagnosis / Any age",
+      "tags": [
+        "Diagnosis",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "RDSS – Seek Help / Resources",
+      "cat": "Information / navigation",
+      "what": "Directory of rare disease and disability resources, including patient organisations and selected financial assistance links.",
+      "elig": "Useful for patients and families at different stages; individual linked services have separate criteria.",
+      "how": "Browse the directory and contact the relevant provider.",
+      "links": [
+        "https://rdss.org.sg/seek-help/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Diagnosis / Any age",
+      "tags": [
+        "Diagnosis",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Rare Disease Fund (RDF)",
+      "cat": "Medical financial assistance",
+      "what": "Financial support for eligible high-cost medicines for selected rare genetic diseases.",
+      "elig": "For eligible Singapore Citizens treated at public healthcare institutions; only medicines/conditions approved under the Fund are covered.",
+      "how": "Discuss with the treating team and medical social worker at the public healthcare institution.",
+      "links": [
+        "https://www.moh.gov.sg/newsroom/applications-for-rare-disease-fund/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Diagnosis / Any age",
+      "tags": [
+        "Diagnosis",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "KK Women's and Children's Hospital (KKH)",
+      "cat": "Medical / diagnosis",
+      "what": "Paediatric specialist care and relevant diagnostic and treatment pathways.",
+      "elig": "Children and families requiring paediatric specialist services; referral and clinic criteria vary.",
+      "how": "Consult the child's doctor or use the hospital's appointment/referral guidance.",
+      "links": [
+        "https://www.kkh.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Diagnosis / Any age",
+      "tags": [
+        "Diagnosis",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "National University Hospital (NUH)",
+      "cat": "Medical / diagnosis",
+      "what": "Specialist and paediatric services, assessment and care pathways.",
+      "elig": "Patients whose needs fit NUH services; referral and clinic criteria vary.",
+      "how": "Consult the child's doctor or NUH appointment/referral guidance.",
+      "links": [
+        "https://www.nuh.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Ready to Shine (0–6)",
+      "tags": [
+        "Ready to Shine (0–6)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "ECDA – Early Intervention Services",
+      "cat": "Early intervention / development",
+      "what": "Government-supported early intervention options for children with developmental needs, including centre- and preschool-based programmes depending on assessed needs.",
+      "elig": "Programme, age, residency and support-level criteria differ by service.",
+      "how": "Discuss with the child's doctor or preschool; follow the referral and assessment pathway for the relevant programme.",
+      "links": [
+        "https://www.ecda.gov.sg/parents/other-services/early-intervention-services"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Ready to Shine (0–6)",
+      "tags": [
+        "Ready to Shine (0–6)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "ECDA – EIPIC-Care",
+      "cat": "Caregiver coaching / early intervention",
+      "what": "Pilot caregiver workshops and parent-child coaching for selected young children with developmental needs.",
+      "elig": "The ECDA page describes a pilot for children aged 2–3, with citizenship/residency, location and assessed support-level criteria.",
+      "how": "Usually via referral from a paediatrician; availability depends on pilot arrangements.",
+      "links": [
+        "https://www.ecda.gov.sg/parents/other-services/early-intervention-services/early-intervention-programme-for-infants-and-children-care-%28eipic-care%29"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Ready to Shine (0–6)",
+      "tags": [
+        "Ready to Shine (0–6)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "RDSS – Programmes & Services",
+      "cat": "Family / psychosocial / financial",
+      "what": "Rare disease family support, peer connection, information and eligible assistance schemes.",
+      "elig": "Programme and subsidy eligibility depends on current RDSS criteria and beneficiary status.",
+      "how": "Contact RDSS or check current programme and scheme information.",
+      "links": [
+        "https://rdss.org.sg/programs-services/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "RISE (7–18)",
+      "tags": [
+        "RISE (7–18)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "MOE – Special Education (SPED)",
+      "cat": "Education",
+      "what": "Information about special education schools and education pathways for students with additional needs.",
+      "elig": "School placement depends on the student's needs, assessment and admission criteria.",
+      "how": "Discuss options with the current school, professionals and MOE/SPED providers.",
+      "links": [
+        "https://www.moe.gov.sg/education/special-education"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "RISE (7–18)",
+      "tags": [
+        "RISE (7–18)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "MOE – SPED Financial Assistance Scheme (SPED FAS)",
+      "cat": "Education / financial assistance",
+      "what": "Eligible students may receive support for school fees and miscellaneous fees, textbooks, school attire, meals and public transport, subject to level and current rules.",
+      "elig": "Income criteria and benefits can change; MOE's 2026 information lists GHI ≤ $4,000 or PCI ≤ $1,000.",
+      "how": "Apply online or obtain the form through the child's SPED school; submit to the school.",
+      "links": [
+        "https://www.moe.gov.sg/education/special-education/financial-assistance-for-sped-students"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "RISE (7–18)",
+      "tags": [
+        "RISE (7–18)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "SG Enable – Enabling Transport Subsidy (ETS)",
+      "cat": "Transport / financial assistance",
+      "what": "Subsidy to reduce dedicated transport costs for eligible persons with disabilities attending SPED schools and specified community-based programmes.",
+      "elig": "Amount depends on factors such as citizenship, household income and transport fees; programme and transport type must qualify.",
+      "how": "Ask the school or service provider about the application route and assessment.",
+      "links": [
+        "https://www.enablingguide.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "RISE (7–18)",
+      "tags": [
+        "RISE (7–18)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "SG Enable – School-to-Work Transition Programme",
+      "cat": "Transition / employment",
+      "what": "Transition support to help eligible students with disabilities prepare for employment and adult life.",
+      "elig": "Eligibility and programme availability depend on the current programme and participating providers.",
+      "how": "Discuss transition planning with the school and SG Enable.",
+      "links": [
+        "https://www.sgenable.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "RISE (7–18)",
+      "tags": [
+        "RISE (7–18)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "RDSS – Programmes & Services",
+      "cat": "Family / peer support",
+      "what": "Rare disease family connection, activities, sibling and caregiver support, and eligible financial assistance.",
+      "elig": "Availability and eligibility vary by programme and RDSS beneficiary status.",
+      "how": "Contact RDSS or review current programme information.",
+      "links": [
+        "https://rdss.org.sg/programs-services/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "REdefine (19–35)",
+      "tags": [
+        "REdefine (19–35)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "SG Enable – Disability Services and Schemes",
+      "cat": "Adult services / navigation",
+      "what": "Directory and referrals for adult disability services, assistive technology, transport, employment and community participation.",
+      "elig": "Each service has separate eligibility, assessment and availability criteria.",
+      "how": "Use SG Enable and the Enabling Guide to identify suitable services; contact providers directly.",
+      "links": [
+        "https://www.sgenable.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "REdefine (19–35)",
+      "tags": [
+        "REdefine (19–35)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "SG Enable – Employment Support",
+      "cat": "Employment",
+      "what": "Employment-related services for persons with disabilities, including job preparation, placement or workplace support depending on programme.",
+      "elig": "Eligibility depends on the specific service and individual circumstances.",
+      "how": "Contact SG Enable or an employment service provider for assessment and referral.",
+      "links": [
+        "https://www.sgenable.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "REdefine (19–35)",
+      "tags": [
+        "REdefine (19–35)"
+      ],
+      "region": "To be confirmed",
+      "org": "Assistive Technology Fund (ATF)",
+      "cat": "Assistive technology / financial assistance",
+      "what": "Financial assistance for eligible assistive technology devices to support daily living, education or employment.",
+      "elig": "Means-testing, disability assessment, device and funding criteria apply; check current scheme rules.",
+      "how": "Review the current ATF scheme information and apply through the designated route.",
+      "links": [
+        "https://www.enablingguide.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "REdefine (19–35)",
+      "tags": [
+        "Adults 36+",
+        "REdefine (19–35)",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Special Needs Trust Company (SNTC)",
+      "cat": "Future care / financial planning",
+      "what": "Trust services and care planning to help families plan how funds will support a person with special needs in the future.",
+      "elig": "Services are for eligible Singapore Citizens and Permanent Residents with special needs; trust funding comes from the family or other sources.",
+      "how": "Contact SNTC for an initial discussion and eligibility assessment.",
+      "links": [
+        "https://www.sntc.org.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "REdefine (19–35)",
+      "tags": [
+        "REdefine (19–35)"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "RDSS – Programmes & Services",
+      "cat": "Rare disease / family support",
+      "what": "Community connection, information and eligible financial support as needs change in adulthood.",
+      "elig": "Current RDSS beneficiary and scheme criteria apply.",
+      "how": "Contact RDSS to discuss current services and eligibility.",
+      "links": [
+        "https://rdss.org.sg/programs-services/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Adults 36+",
+      "tags": [
+        "Adults 36+"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Agency for Integrated Care (AIC)",
+      "cat": "Care navigation / long-term care",
+      "what": "Information and referrals for home care, community care, day services, residential care and financial assistance.",
+      "elig": "Services depend on care needs, assessment, citizenship/residency and provider availability.",
+      "how": "Use AIC's website, hotline or AIC Link for guidance and referral.",
+      "links": [
+        "https://www.aic.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Adults 36+",
+      "tags": [
+        "Adults 36+"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Home Caregiving Grant (HCG)",
+      "cat": "Caregiver financial assistance",
+      "what": "Monthly cash payout to help with caregiving expenses for eligible households.",
+      "elig": "Current SupportGoWhere page lists $200, $400 or $600 monthly tiers; disability/ADL, residency and household means criteria apply.",
+      "how": "Apply through AIC's eService portal or seek help at an AIC Link; a Functional Assessment Report may be required.",
+      "links": [
+        "https://supportgowhere.life.gov.sg/schemes/HCG/home-caregiving-grant-hcg"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Adults 36+ / Any age",
+      "tags": [
+        "Adults 36+",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Caregivers Training Grant (CTG)",
+      "cat": "Caregiver training / financial assistance",
+      "what": "Subsidises approved caregiving courses; the AIC page describes a $400 starting balance and $200 annual top-up, capped at $400.",
+      "elig": "Care recipient must meet nationality, age/disability and care-needs criteria; approved courses only.",
+      "how": "Choose an approved course and inform the training provider that CTG will be used before the course starts.",
+      "links": [
+        "https://www.aic.sg/Financial-Assistance/Caregivers-Training-Grant"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Adults 36+ / Any age",
+      "tags": [
+        "Adults 36+",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "AIC – Care Services Recommender",
+      "cat": "Care navigation",
+      "what": "Online self-assessment tool that suggests care services and financial schemes based on a person's care needs.",
+      "elig": "Useful for families unsure which service or scheme to explore; results are guidance, not approval.",
+      "how": "Complete the online recommender and follow up with AIC or relevant service providers.",
+      "links": [
+        "https://www.aic.sg/Caregiving-Support/Knowing-Available-Care-Options"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "RDSS – Financial Support Schemes",
+      "cat": "Rare disease financial assistance",
+      "what": "Current RDSS schemes include Medical Intervention Subsidy, Power For Life, Special Formula Subsidy, Optical/Dental Subsidy, Therapy Support Subsidy and VitalCare Support Subsidy.",
+      "elig": "For registered RDSS beneficiaries; scheme-specific eligibility, exclusions, reimbursement rules and annual caps apply.",
+      "how": "Read the latest scheme guide and forms; submit required documents before the published deadline.",
+      "links": [
+        "https://rdss.org.sg/downloads/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "SupportGoWhere",
+      "cat": "Government assistance finder",
+      "what": "Central directory to explore government financial and social support, including disability and caregiving support.",
+      "elig": "Eligibility varies by scheme; online information is not a guarantee of approval.",
+      "how": "Search by life situation or scheme, then follow the official application route.",
+      "links": [
+        "https://supportgowhere.life.gov.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Enabling Guide",
+      "cat": "Disability information directory",
+      "what": "Directory of disability services, schemes, grants and support information.",
+      "elig": "Families should check the individual provider and scheme criteria.",
+      "how": "Browse by support need and contact the listed service provider.",
+      "links": [
+        "https://www.enablingguide.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "MSF – Disability Services and Schemes",
+      "cat": "Government policy / disability services",
+      "what": "Information on disability services and government support schemes, including transport and community-based services.",
+      "elig": "Eligibility varies by scheme and service.",
+      "how": "Use MSF and SG Enable's linked service information for the relevant scheme.",
+      "links": [
+        "https://www.msf.gov.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Condition-specific patient organisations – RDSS directory",
+      "cat": "Peer support / condition information",
+      "what": "Condition-specific education, patient/caregiver networks and advocacy where available.",
+      "elig": "Support depends on the condition served and each organisation's membership criteria.",
+      "how": "Browse RDSS's resource list and contact the relevant organisation directly.",
+      "links": [
+        "https://rdss.org.sg/seek-help/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "Caregivers Alliance Limited (CAL)",
+      "cat": "Caregiver emotional support",
+      "what": "Caregiver support, education and peer programmes, particularly for caregivers supporting loved ones with mental health conditions.",
+      "elig": "Programme scope may not be specific to rare disease; check suitability and current intake.",
+      "how": "Visit CAL for current support programmes and contact details.",
+      "links": [
+        "https://www.cal.org.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "All regions — use postal-code locator",
+      "org": "Family Service Centres (FSCs) – MSF Directory",
+      "cat": "Family / social work / case management",
+      "what": "Community-based support for individuals and families experiencing social or emotional difficulties. FSCs may provide information and referral, casework and counselling, group work, and community work. They can help families navigate social services and coordinate support based on assessed needs.",
+      "elig": "Individuals and families can approach an FSC; the appropriate centre and level of support depend on needs and service scope. Use the official locator to identify centres serving the family's postal code.",
+      "how": "Search the MSF FSC directory by postal code. Families may call, walk in or email an FSC; call ComCare Hotline 1800-222-0000 if help locating a centre is needed.",
+      "links": [
+        "https://www.msf.gov.sg/our-services/directories"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "All regions — use postal-code locator",
+      "org": "Social Service Offices (SSOs) – MSF Directory",
+      "cat": "Financial / social assistance navigation",
+      "what": "Provides access to financial and social support for individuals and families in need, including assessment for relevant assistance schemes and community resources.",
+      "elig": "Eligibility and assistance depend on household circumstances and the specific scheme.",
+      "how": "Use the MSF directory to locate an SSO serving the family's area, or call ComCare Hotline 1800-222-0000.",
+      "links": [
+        "https://www.msf.gov.sg/our-services/directories"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "ComCare – MSF",
+      "cat": "Financial assistance / basic needs",
+      "what": "Government financial assistance for lower-income households facing difficulty meeting basic living expenses; support may include short-to-medium-term or longer-term assistance depending on circumstances.",
+      "elig": "Means-tested and assessed according to household circumstances; approval and amount are not guaranteed.",
+      "how": "Contact the nearest Social Service Office or call the ComCare Hotline 1800-222-0000 (daily, 7am–12 midnight, according to MSF information).",
+      "links": [
+        "https://www.msf.gov.sg/what-we-do/financial-assistance"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "All regions — use postal-code locator",
+      "org": "Strengthening Families Programme (FAM) Centres",
+      "cat": "Family counselling / relationship support",
+      "what": "Specialised counselling and programmes for marriage, family relationships, divorce and co-parenting concerns. Services differ by centre.",
+      "elig": "Use for families whose needs relate to marriage, divorce, parenting or family relationships; service eligibility and programme scope vary.",
+      "how": "Use MSF's FAM directory to locate a suitable centre or contact the relevant centre directly.",
+      "links": [
+        "https://www.msf.gov.sg/what-we-do/fam"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Diagnosis / Any age",
+      "tags": [
+        "Diagnosis",
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "PaedsENGAGE (NUH and KKH collaborative initiative)",
+      "cat": "Paediatric primary care / referral navigation",
+      "what": "A collaborative programme led by National University Hospital (NUH) and KK Women's and Children's Hospital (KKH) with trained participating private GPs. Supports right-siting of care for children with mild to moderate paediatric conditions, including common conditions such as fever, breathlessness, vomiting, diarrhoea, rash and simple injuries. A qualifying referral to Children's Emergency may include a $50 subsidy on prevailing Children's Emergency fees, subject to programme terms.",
+      "elig": "For children with mild to moderate paediatric conditions. It is not a rare-disease-specific service and does not replace a child's specialist care plan.",
+      "how": "Families can locate participating PaedsENGAGE GPs through the official programme page. For a qualifying emergency referral, bring the original serialised referral form and the child's birth certificate to Children's Emergency within 12 hours.",
+      "links": [
+        "https://www.nuh.com.sg/care-at-nuh/services/paediatrics/paedsengage"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based",
+      "org": "Take-A-Break (TAB) Respite Care Programme – SPD / SG Enable",
+      "cat": "Caregiver respite / disability support",
+      "what": "Subsidised short-term, home-based respite care delivered by private service providers to give caregivers of persons with disabilities and children with developmental needs time to rest or attend to personal commitments.",
+      "elig": "SPD states eligible caregivers can receive up to 200 hours of subsidised respite services for the programme period 1 April 2026 to 31 March 2027. Confirm the current eligibility criteria, assessment and provider availability with SPD.",
+      "how": "Contact SPD for programme details and application steps. Email: tab@spd.org.sg; Tel: 6579 0700.",
+      "links": [
+        "https://www.spd.org.sg/what-we-do/social-support/take-a-break-tab-programme/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "Ready to Shine (0–6) / RISE (7–18), subject to KKH criteria",
+      "tags": [
+        "Ready to Shine (0–6)",
+        "RISE (7–18)"
+      ],
+      "region": "Nationwide / referral through KKH",
+      "org": "Caring for Caregivers of Children with Special Needs Programme (supported by Crocodile Foundation)",
+      "cat": "Caregiver wellbeing / respite / home support",
+      "what": "KKH programme described as enhancing the mental wellbeing of caregivers of children with special needs through counselling, respite care and physiotherapy services in the home.",
+      "elig": "Programme criteria and current availability should be confirmed with KKH; likely assessed through the relevant KKH team and family needs.",
+      "how": "Ask the child's KKH care team or medical social worker about eligibility and referral. Contact KKH for current programme information.",
+      "links": [
+        "https://www.kkh.com.sg/our-specialties/child-development/dcd-msw"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based",
+      "org": "Fusion Care",
+      "cat": "Home nursing / respite / paediatric and geriatric care",
+      "what": "Home-care provider offering paediatric and geriatric care services. Families should contact Fusion Care to confirm the exact service required, including respite arrangements, nursing procedures, care hours and whether staff can support the person's specific medical needs.",
+      "elig": "Eligibility, service availability, costs and care scope depend on the assessment and arrangement agreed with the provider.",
+      "how": "Paediatric care: 8811 1563; Geriatric care: 8960 5488; Email: enquiry@fusioncare.com.sg.",
+      "links": [
+        "https://fusioncare.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based",
+      "org": "Homage",
+      "cat": "Home personal care / respite / home nursing / therapy",
+      "what": "Home-based personal care and respite, home nursing, and therapy. The provider's listed nursing services include NGT/PEG feeding, wound care, medication administration, oral suctioning and open tracheostomy suctioning, subject to assessment and staff availability.",
+      "elig": "Private paid services; costs, minimum visit duration, subsidies and eligibility should be confirmed directly. Specific clinical tasks require matching with appropriately qualified staff.",
+      "how": "Use the website or app to request a care assessment and quote. Care advisor contact details are listed on the official website.",
+      "links": [
+        "https://www.homage.sg/services/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based",
+      "org": "Jaga-Me",
+      "cat": "Home medical care / nursing / respite / allied health",
+      "what": "Home medical and nursing services, including feeding tube management, wound care, urinary care, injections, IV therapy and allied health. The provider also lists caregiving support for families needing a short break.",
+      "elig": "Service availability, costs and clinical suitability depend on assessment and staffing. Confirm whether the requested respite arrangement is available for the person's age and support needs.",
+      "how": "Phone: 6717 3737 or 3135 1568; Email: support@jaga-me.com. Check current operating hours on the official website.",
+      "links": [
+        "https://jaga-me.com/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / constituency-based",
+      "org": "Find My Member of Parliament (MP) – Constituency Locator",
+      "cat": "Community advocacy / constituency assistance",
+      "what": "Helps residents identify their MP and constituency contact details for local assistance or referrals.",
+      "elig": "Constituency-based; an MP may be able to advise or raise a case but cannot guarantee funding or a particular outcome.",
+      "how": "Search by postal code or constituency and contact the relevant MP's Meet-the-People Session or office.",
+      "links": [
+        "https://www.parliament.gov.sg/mps/find-mps-in-my-constituency"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "National University Hospital (NUH) – Psychological Medicine",
+      "cat": "Mental health / psychiatric assessment and treatment",
+      "what": "Specialist mental-health assessment and treatment in inpatient and outpatient settings for a range of psychiatric conditions.",
+      "elig": "Referral and appointment requirements depend on the service and clinical needs.",
+      "how": "Consult the treating doctor or hospital appointment/referral process.",
+      "links": [
+        "https://www.nuh.com.sg/care-at-nuh/services/psychological-medicine/our-services"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "West / hospital-based",
+      "org": "Ng Teng Fong General Hospital (NTFGH) – Psychiatry",
+      "cat": "Mental health / psychiatric assessment and treatment",
+      "what": "Psychiatric assessment and treatment for a range of conditions, with inpatient and outpatient services and community mental-health collaboration.",
+      "elig": "Referral and service criteria vary; check the hospital's current appointment process.",
+      "how": "Consult the treating doctor or use the hospital's appointment/referral process.",
+      "links": [
+        "https://www.ntfgh.com.sg/our-services/clinical-services/psychiatry"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "North / hospital-based",
+      "org": "Khoo Teck Puat Hospital (KTPH) – Psychiatry / Mental Health Services",
+      "cat": "Mental health / psychiatric assessment and treatment",
+      "what": "Hospital-based mental-health services; exact current service names and referral pathways should be confirmed with KTPH.",
+      "elig": "Referral and eligibility depend on clinical needs and service criteria.",
+      "how": "Contact KTPH or consult the treating doctor for the current service and referral pathway.",
+      "links": [
+        "https://www.ktph.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / hospital-based",
+      "org": "Institute of Mental Health (IMH)",
+      "cat": "Mental health / psychiatric assessment and treatment",
+      "what": "Specialist mental-health services and psychiatric care.",
+      "elig": "Services, age groups and referral routes vary; use official IMH guidance for the relevant service.",
+      "how": "Visit IMH's official website or consult a healthcare professional about the appropriate pathway.",
+      "links": [
+        "https://www.imh.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / application and assessment",
+      "org": "Tzu Chi Foundation (Singapore) – Medical Assistance",
+      "cat": "Medical financial assistance / consumables",
+      "what": "Medical assistance may include medical expenses and medical consumables such as adult diapers, waste bags and nutritional milk; the organisation describes home visits and assessment as part of its support model.",
+      "elig": "The source PDF notes low-income circumstances and Tzu Chi social-work assistance. Current eligibility and type of aid depend on assessment; some secondary assistance is for existing care recipients.",
+      "how": "Apply through Tzu Chi's official process or ask the hospital medical social worker about referral where appropriate.",
+      "links": [
+        "https://www.tzuchi.org.sg/en/our-missions/charity/medical-assistance/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "stage": "All life stages",
+      "tags": [
+        "all"
+      ],
+      "region": "Potong Pasir constituency — source criteria require confirmation",
+      "org": "Viriya Community Services – MediAssist Fund",
+      "cat": "Medical financial assistance",
+      "what": "Medical assistance for eligible individuals who require medical treatment or attention.",
+      "elig": "The uploaded SWD PDF lists Potong Pasir constituency residency, Singapore Citizen or PR status, gross per-capita monthly household income of $690 or below, and medical need. These thresholds may be outdated.",
+      "how": "Contact Viriya Community Services and confirm the current fund, application route and assessment criteria.",
+      "links": [
+        "https://viriya.org.sg/our-services/financial-assistance-programme/viriya-mediassist-fund/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "resp",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based",
+      "org": "Take-A-Break (TAB) Respite Care Programme (SPD, appointed by SG Enable)",
+      "cat": "Subsidised home-based respite",
+      "what": "Short-term home respite delivered by private providers to give caregivers time off. SPD states up to 200 subsidised hours per eligible caregiver during 1 Apr 2026–31 Mar 2027.",
+      "elig": "Caregivers of persons with disabilities and children with developmental needs; detailed eligibility and assessment apply.",
+      "how": "SPD: tab@spd.org.sg | 6579 0700",
+      "links": [
+        "https://www.spd.org.sg/what-we-do/social-support/take-a-break-tab-programme/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "resp",
+      "tags": [
+        "all"
+      ],
+      "region": "KKH referral / home-based support; exact coverage to confirm",
+      "org": "Caring for Caregivers of Children with Special Needs Programme (Crocodile Foundation-supported) (KK Women's and Children's Hospital (KKH))",
+      "cat": "Counselling, respite care and physiotherapy at home",
+      "what": "Official programme summary describes support to improve caregiver mental wellbeing through counselling, respite care and physiotherapy in the home.",
+      "elig": "Children with special needs and their caregivers; current criteria and intake need confirmation with KKH.",
+      "how": "Ask the child's KKH care team or KKH Department of Child Development medical social worker about referral and availability.",
+      "links": [
+        "https://www.kkh.com.sg/our-specialties/child-development/dcd-msw"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "resp",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based; confirm service coverage",
+      "org": "Home nursing and respite care (Fusion Care)",
+      "cat": "Home-based paediatric or geriatric care; respite arrangements to confirm",
+      "what": "Home-care provider with paediatric and geriatric services. Contact directly to establish available respite options and the specific care tasks staff can safely provide.",
+      "elig": "Assessment, staffing, availability and service criteria apply; costs to confirm directly.",
+      "how": "Paediatric care: 8811 1563; Geriatric care: 8960 5488; enquiry@fusioncare.com.sg",
+      "links": [
+        "https://fusioncare.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "resp",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based",
+      "org": "Home-based respite and home nursing (Homage)",
+      "cat": "Paid home-based respite, personal care, nursing and therapy",
+      "what": "Home personal care and respite services; home nursing may include PEG/NGT feeding, wound care and specified suction procedures, depending on assessment and staffing.",
+      "elig": "Private service; fees and available care arrangements vary. Confirm cost, any subsidy eligibility and minimum booking requirements.",
+      "how": "Book or request an assessment via the official website/app.",
+      "links": [
+        "https://www.homage.sg/services/respite-care/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "resp",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / home-based; confirm service coverage",
+      "org": "Home medical and nursing care / respite enquiry (Jaga-Me)",
+      "cat": "Home nursing, medical care, allied health and caregiving support",
+      "what": "Home health services include feeding tube management, wound care, urinary care, injections, IV therapy and allied health. Contact provider to confirm a respite arrangement suited to the family.",
+      "elig": "Assessment, staffing and pricing apply; confirm whether the specific respite service is available for the care recipient's age and needs.",
+      "how": "6717 3737 / 3135 1568; support@jaga-me.com",
+      "links": [
+        "https://jaga-me.com/home-health-services/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "Central",
+      "org": "Pharmex Healthcare – Toa Payoh West Community Club",
+      "cat": "Medical consumables & home-care equipment",
+      "what": "General medical consumables, masks, gloves, underpads, wound-care basics, mobility aids and selected home-care equipment. Other specialised items must be confirmed.",
+      "elig": "Call before travelling. Do not assume tracheostomy-specific or enteral feeding consumables are stocked.",
+      "how": "+65 6908 1010 | Online shop; ask outlet about delivery and item availability.",
+      "addr": "200 Lorong 2 Toa Payoh, #01-03 Toa Payoh West Community Club, Singapore 319642",
+      "links": [
+        "https://www.medicalsupplies.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "Central",
+      "org": "Pharmex Healthcare – Tan Tock Seng Hospital",
+      "cat": "Medical consumables & home-care equipment",
+      "what": "General medical consumables and selected home-care equipment; check stock for the exact item.",
+      "elig": "Hospital location does not mean products are hospital-prescribed or suitable for every patient. Confirm exact brand, size and model.",
+      "how": "+65 6904 1010 | Online shop; contact outlet to confirm delivery.",
+      "addr": "11 Jalan Tan Tock Seng, #01-08, TTSH Atrium Block, Singapore 308433",
+      "links": [
+        "https://www.medicalsupplies.com.sg/pages/contact-us"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "North",
+      "org": "Pharmex Healthcare – Woodlands Health Campus",
+      "cat": "Medical consumables & home-care equipment",
+      "what": "General medical supplies, home-care products and selected equipment; call for stock confirmation.",
+      "elig": "Confirm product availability before visiting.",
+      "how": "+65 6970 1010 | Online shop; contact outlet to confirm delivery.",
+      "addr": "17 Woodlands Drive 17, Tower C (Lobby 2), #01-07, Singapore 737628",
+      "links": [
+        "https://www.medicalsupplies.com.sg/pages/contact-us"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "East",
+      "org": "Pharmex Healthcare – Our Tampines Hub",
+      "cat": "Medical consumables & home-care equipment",
+      "what": "General medical consumables, home-care products, nutrition products and selected equipment.",
+      "elig": "Call to confirm exact consumable, brand and size; specialised airway/feeding items not guaranteed.",
+      "how": "+65 6384 1010 | Online shop; contact outlet to confirm delivery.",
+      "addr": "1 Tampines Walk, #B1-02/03, Our Tampines Hub, Singapore 528523",
+      "links": [
+        "https://www.medicalsupplies.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "West",
+      "org": "Pharmex Healthcare – Jurong Green Community Club",
+      "cat": "Medical consumables & home-care equipment",
+      "what": "General medical consumables, home-care products and selected equipment.",
+      "elig": "Call before travelling to check the exact item.",
+      "how": "+65 6377 1010 | Online shop; contact outlet to confirm delivery.",
+      "addr": "6 Jurong West Avenue 1, #01-04, Jurong Green Community Club, Singapore 649520",
+      "links": [
+        "https://www.medicalsupplies.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "East",
+      "org": "Rainbow Care",
+      "cat": "Medical supplies / respiratory and home-care equipment",
+      "what": "Home-care equipment, selected respiratory equipment, milk feeds and diapers, wound-care and general medical supplies; check stock for each consumable.",
+      "elig": "Ask specifically about tracheostomy consumables, suction catheters, feeding tubes and accessories before ordering. Verify prescribed equipment with the care team.",
+      "how": "+65 6223 0904; WhatsApp +65 8501 1878 | Online ordering and local delivery; delivery terms depend on order and product.",
+      "addr": "3007 Ubi Road 1, #02-410, Singapore 408701",
+      "links": [
+        "https://www.rainbowcare.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "East",
+      "org": "The Golden Concepts",
+      "cat": "Home-care / assistive equipment",
+      "what": "Mobility aids, wheelchairs, home-care beds, pressure-relief products and daily-living aids.",
+      "elig": "Best suited to equipment and daily-living aids; not a primary source for specialised disposable airway or enteral consumables.",
+      "how": "+65 8657 1657 | Online shop and showroom; delivery options shown at checkout.",
+      "addr": "3 Ubi Avenue 3, #05-02B Crocodile House, Singapore 408857",
+      "links": [
+        "https://www.thegoldenconcepts.com/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "North-East / East",
+      "org": "Bion – Ang Mo Kio outlets / online store",
+      "cat": "Medical devices & home-care equipment",
+      "what": "Pulse oximeters, nebulisers, suction devices, underpads, mobility aids and selected home-care equipment.",
+      "elig": "Call to confirm exact device/consumable. A suction machine is not the same as suction catheters or other disposable supplies.",
+      "how": "Online shop; delivery terms depend on item and order.",
+      "addr": "Multiple outlets in Ang Mo Kio and Boon Lay; use the official store locator/contact page to confirm the nearest outlet.",
+      "links": [
+        "https://bion.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "East",
+      "org": "Medical Assistance4u",
+      "cat": "Medical equipment sales / rental",
+      "what": "Home-care equipment, mobility aids, selected equipment rental and home-safety support.",
+      "elig": "Confirm current website/contact and stock before publication; specialised consumables not confirmed.",
+      "how": "+65 9053 6727 | Contact provider for delivery, installation and rental availability.",
+      "addr": "1 Kaki Bukit Road 1, #03-19 Enterprise One, Singapore 415934",
+      "links": [
+        "https://www.medicalassistance4u.com/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "Central",
+      "org": "The HomeCare Shop",
+      "cat": "Home-care / rehabilitation equipment",
+      "what": "Wheelchairs, mobility aids, rehabilitation products and daily-living equipment.",
+      "elig": "Primarily equipment and rehabilitation products; call before seeking specialised medical consumables.",
+      "how": "+65 6254 2916 | Online store; check delivery and collection arrangements.",
+      "addr": "84 Genting Lane, #05-05 Axxel Innovation Centre, Singapore 349584",
+      "links": [
+        "https://www.homecareshop.com.sg/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide / multiple locations",
+      "org": "MyLegacy@LifeSG – Home Care Equipment & Assistive Devices Directory",
+      "cat": "Government directory / supplier finder",
+      "what": "Searchable list of equipment vendors by location and product type, including suction pumps, oxygen concentrators, hospital beds, wheelchairs and pressure-relief equipment.",
+      "elig": "Directory is not exhaustive and focuses on equipment categories. Confirm availability and suitability with vendor and clinician.",
+      "how": "Links to individual vendors; delivery and purchase arrangements vary.",
+      "addr": "Online directory; search by street name or postal code.",
+      "links": [
+        "https://mylegacy.life.gov.sg/find-a-service/find-home-care-equipment-and-assistive-devices/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "sup",
+      "tags": [
+        "all"
+      ],
+      "region": "North-East",
+      "org": "Tong Hai Medical (Tong Hai Department Store)",
+      "cat": "Medical consumables, nursing supplies & rehabilitation equipment",
+      "what": "Tracheostomy care products, suction catheters and accessories, feeding tubes and syringes, specialised/nutritional feeds, continence products, wound-care dressings, oxygen accessories, mobility and home-care equipment. Confirm exact brand, size and stock before purchase.",
+      "elig": "Strong option for families looking for home-care consumables and nursing supplies. Retail hours shown on the official site: weekdays 9:30am–5:30pm; Saturdays 9:30am–2:30pm; closed Sundays and public holidays. Call/message ahead for specialised items.",
+      "how": "6453 7075 (voice); 9027 7888 (WhatsApp / Telegram / Signal) | Phone/message to place orders and ask about delivery. Current delivery terms and availability should be confirmed directly.",
+      "addr": "625 Ang Mo Kio Avenue 9, #01-98/100/110, Singapore 560625",
+      "links": [
+        "https://tonghaimedical.com/"
+      ],
+      "checked": "16 Oct 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Autoimmune Diseases Singapore (ADSG)",
+      "cat": "Patient support group",
+      "what": "Provides resources, education and a supportive community for people living with autoimmune diseases.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.adsg.org.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "DEBRA Singapore",
+      "cat": "Patient support group",
+      "what": "Support group for people living with epidermolysis bullosa (EB), a rare skin condition that in its most severe forms can affect the skin, the linings of the mouth and gullet, and the eyes.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.debrasingapore.com"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "HAE Singapore",
+      "cat": "Patient support group",
+      "what": "Raises awareness of hereditary angioedema (HAE) and offers education and a support network for patients and caregivers.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.haesingapore.org.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Haemophilia Society of Singapore",
+      "cat": "Patient support group",
+      "what": "Registered charity that supports people with haemophilia to lead full and productive lives.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "http://haemophilia.org.sg"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Muscular Dystrophy Association (Singapore) – MDAS",
+      "cat": "Patient support group",
+      "what": "Founded in 2000 to provide care and support to people with muscular dystrophy, with public education and support for medical research.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.mdas.org.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "MNDa Singapore",
+      "cat": "Patient support group",
+      "what": "Raises awareness of motor neurone disease (MND) and supports patients through community outreach, resources and assistance programmes.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.mnda.org.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Multiple Sclerosis Society Singapore (MSSS)",
+      "cat": "Patient support group",
+      "what": "Supports people affected by multiple sclerosis through education, therapy programmes and advocacy.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://msss.sg/home"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Neurofibromatosis Society Singapore (NFSS)",
+      "cat": "Patient support group",
+      "what": "Supports individuals and families living with neurofibromatosis (NF) by raising awareness, building connections and advocating for better access to care.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.nfss.org.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Pulmonary Hypertension (Singapore)",
+      "cat": "Patient support group",
+      "what": "Raises awareness of pulmonary hypertension (PH), supports patients and promotes access to specialised care for this rare lung condition.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://phsingapore.org/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "psg",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Rare Skin Conditions Society (RSCS)",
+      "cat": "Patient support group",
+      "what": "Supports people with rare skin conditions through advocacy, awareness and collaboration with healthcare professionals.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "http://www.rareskinconditions.org/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Club Rainbow (Singapore)",
+      "cat": "Family / psychosocial / financial support",
+      "what": "Free services for families of children with chronic or serious illnesses, including counselling, group sharing sessions, social activities, tuition and financial assistance where needed. Has a family care centre and branches at KKH and NUH.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.clubrainbow.org/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Caring SG",
+      "cat": "Caregiver support",
+      "what": "Community initiative for caregivers in Singapore offering resources, education and peer support.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.caring.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Serving People with Disabilities (SPD)",
+      "cat": "Disability services / assistive devices",
+      "what": "Day care, social service support, rehabilitation, education and employment training for people with special needs. Also runs an assistive device loan library that lets people with disabilities rent devices, with subsidies considered case by case.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "http://www.spd.org.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Asian Women’s Welfare Association (AWWA)",
+      "cat": "Disability services / caregiver support",
+      "what": "Community-based programmes for people with special needs of all ages. The AWWA Centre for Caregivers runs mentoring programmes and counselling sessions for caregivers.",
+      "elig": "",
+      "how": "Visit the website to get in touch or find out more.",
+      "links": [
+        "https://www.awwa.org.sg/"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Is It Fabry? / Is It Gaucher? symptom checkers",
+      "cat": "Diagnosis information",
+      "what": "Information pages for people who suspect Fabry disease or Gaucher disease and want to learn more. They do not replace a medical diagnosis, so please see a doctor.",
+      "elig": "",
+      "how": "Visit the websites below.",
+      "links": [
+        "http://www.isitfabry.sg",
+        "http://www.isitgaucher.sg"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "HSA Clinical Trials Register",
+      "cat": "Clinical trials information",
+      "what": "Register listing the active clinical trials in Singapore.",
+      "elig": "",
+      "how": "Browse the register online. Speak to your treating doctor before considering any trial.",
+      "links": [
+        "http://www.hsa.gov.sg/content/hsa/en/health_products_regulation/clinical_trials/overview/clinical_trials_register.html"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    },
+    {
+      "kind": "res",
+      "tags": [
+        "all"
+      ],
+      "region": "Nationwide",
+      "org": "Rare Disorders Patient Handbook (RDSS)",
+      "cat": "Information / navigation",
+      "what": "Handbook for patients and families affected by rare disorders, available as a free download from RDSS.",
+      "elig": "",
+      "how": "Download the PDF.",
+      "links": [
+        "https://rdss.org.sg/wp-content/uploads/2019/07/Patient-Handbook.pdf"
+      ],
+      "checked": "10 Dec 2026",
+      "note": "",
+      "ver": "",
+      "remarks": "",
+      "internal": false,
+      "hold": false
+    }
+  ]
+}

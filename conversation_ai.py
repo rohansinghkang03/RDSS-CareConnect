@@ -178,9 +178,13 @@ No extra keys, instructions, identifiers, caregiver quotations or explanations.'
         choices=result['choices']
         if not isinstance(choices,list) or len(choices)>10 or any(c not in options for c in choices):return None
         result['language']=language_list(result['languages']) if result['language_confident'] else None
-        if result['language_confident'] and not result['language']:return None
+        if result['language_confident'] and not result['language']:
+            # A valid form choice must not be lost because language metadata was
+            # incomplete. Keep the established reply language in that case.
+            if result['explicit_language_switch']:return None
+            result['language_confident']=False
         if not allow_choices and choices:return None
         return result
-    except Exception:
-        log.warning('Conversation classification unavailable; numbered options remain available')
+    except Exception as error:
+        log.warning('Conversation classification unavailable (%s, HTTP %s); numbered options remain available',type(error).__name__,getattr(error,'status_code',None))
         return None

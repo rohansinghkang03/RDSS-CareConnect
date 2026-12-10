@@ -404,6 +404,14 @@ class Phase4Tests(unittest.TestCase):
                     self.assertEqual(base.database.get_user('synthetic-a')['state'],'main_menu')
 
 class Phase4AIContractTests(unittest.TestCase):
+    def test_incomplete_language_metadata_keeps_valid_routing_and_existing_language(self):
+        valid=decision('local',['3','4']);valid.pop('language')
+        valid['language_confident']=True
+        with patch.object(base.chat.client.responses,'create',return_value=SimpleNamespace(output_text=json.dumps(valid))):
+            result=ai.classify('Malam dan hujung minggu boleh','buddy_registration_availability',{'3':'Evening','4':'Weekends'})
+        self.assertEqual(result['choices'],['3','4'])
+        self.assertFalse(result['language_confident']);self.assertIsNone(result['language'])
+
     @classmethod
     def setUpClass(cls):
         spec=importlib.util.spec_from_file_location('careconnect_real_chatbot',base.ROOT/'chatbot.py')

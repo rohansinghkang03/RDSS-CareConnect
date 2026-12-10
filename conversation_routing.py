@@ -45,7 +45,7 @@ DIRECT_DESTINATIONS={'resources':'3','resource hub':'3','ai chat':'2','find a bu
                      'become a buddy':'4','contact rdss':'5'}
 
 def private_field(state):
-    return state in {'basic_name','basic_languages','basic_other','buddy_profile_name','match_request_name','match_request_message','profile_review_edit','buddy_registration_name','buddy_registration_display_name',
+    return state in {'connection_feedback_text','basic_name','basic_languages','basic_other','buddy_profile_name','match_request_name','match_request_message','profile_review_edit','buddy_registration_name','buddy_registration_display_name',
         'buddy_registration_introduction','buddy_registration_edit_name','buddy_registration_edit_display_name',
         'buddy_registration_edit_introduction'}
 
@@ -62,6 +62,8 @@ def private_navigation(command):
 
 def options_for(state):
     from basic_profile import enabled as basic_enabled,SUPPORT,TIMES
+    from community_experience import enabled as community_enabled
+    if community_enabled() and state=='main_menu':return {'1':'Find a Support Buddy','2':'Explore resources','3':'Become a Support Buddy','4':'Contact RDSS','5':'My profile','6':'My status','7':'Change language','8':'Just talk with CareConnect'}
     if basic_enabled():
         if state=='basic_buddy_apply':return {'1':'Apply to become a Support Buddy','2':'Return to my profile'}
         if state=='buddy_directory':return {}
@@ -71,12 +73,12 @@ def options_for(state):
         if state=='basic_time':return TIMES
         if state=='basic_review':return {'1':'Save my basic profile','2':'Edit an answer'}
         if state=='directory_detail':return {'1':'Prepare a connection request','2':'Return to the buddy list'}
-    from handlers import REGISTRATION_OPTIONS,REGISTRATION_FIELDS
+    from handlers import REGISTRATION_OPTIONS,registration_fields
     if state.startswith('contact_share_'):return {'1':'I agree to share my WhatsApp number with this accepted match','2':'Not now; do not share my number'}
     if state=='status_menu':
         from match_chat_store import enabled
         return OPTIONS[state]|({'5':'Accepted connections / match chat'} if enabled() else {})
-    if state=='buddy_registration_edit':return {str(i):label for i,(_,_,label) in enumerate(REGISTRATION_FIELDS,1)}|{'0':'Back to review'}
+    if state=='buddy_registration_edit':return {str(i):label for i,(_,_,label) in enumerate(registration_fields(),1)}|{'0':'Back to review'}
     step=state.removeprefix('buddy_registration_edit_') if state.startswith('buddy_registration_edit_') else state.removeprefix('buddy_registration_')
     return OPTIONS.get(state,REGISTRATION_OPTIONS.get(step,{}))
 
@@ -194,7 +196,7 @@ def go_back(sender,state):
             h.update_user(sender,state='main_menu');return h.show_careconnect_menu(sender)
         if state in {'buddy_registration_cancel','buddy_registration_draft_saved'}:
             return h.registration_destination(sender,h.next_registration_step(draft))
-        steps=[item[0] for item in h.REGISTRATION_FIELDS]
+        steps=[item[0] for item in h.registration_fields()]
         step=state.removeprefix('buddy_registration_')
         if step=='review':return h.registration_destination(sender,steps[-1])
         if step in steps and steps.index(step)>0:return h.registration_destination(sender,steps[steps.index(step)-1])
@@ -240,6 +242,8 @@ def prepare(sender,text,user):
     """Return (handler input, optional fixed reply). No inferred privileged actions."""
     import handlers as h
     state=user['state'];command=text.strip().casefold();context=current.get()
+    from safety_support import relevant,reply as safety_reply
+    if relevant(text):return text,safety_reply()
     # Normalize punctuation only for complete known commands, never private answers or PINs.
     candidate=command.rstrip(' .,!?:;。！，？：；')
     if state != 'admin_pin' and (candidate in COMMANDS or candidate in {'my chats','buddy profile','previous suggestions','admin login','admin logout','help','full introduction','privacy details'} or re.fullmatch(r'(?:chat|stop chat|requests|request|accept|decline)\s+\d{1,10}',candidate) or (not private_field(state) and re.fullmatch(r'\d{1,2}',candidate))):
@@ -372,6 +376,10 @@ def prepare(sender,text,user):
         return text,'Language updated. Your current progress is unchanged.\n\n'+current_screen(sender,state)
     if result['action']=='urgent' and result['route_confident']:
         # Fixed verified-behaviour message only: no invented helplines, promises or dispatch.
+        from community_experience import enabled as community_enabled
+        if community_enabled():
+            from safety_support import reply
+            return text,reply()
         return text,h.get_resource_reply('4')
     if result['action']=='match_chat' and result['route_confident']:
         if state.startswith('contact_chat_'):return 'chat '+state.rsplit('_',1)[1],None
@@ -381,12 +389,23 @@ def prepare(sender,text,user):
                       'profile':'6','my status':'7','status':'7','application status':'7','language':'8'}
         if result['action']=='help':return text,current_screen(sender,state)
         label=destinations.get(result['action'])
-        if result['action']=='local' and len(result['choices'])==1:label=result['choices'][0]
+        if result['action']=='local' and len(result['choices'])==1:
+            from community_experience import enabled as community_enabled,DISPLAY_TO_LEGACY
+            label=DISPLAY_TO_LEGACY.get(result['choices'][0]) if community_enabled() else result['choices'][0]
         if context:context['main_intent']=(label or ('CLARIFY' if result['action']=='clarify' else 'UNKNOWN')) if result['route_confident'] else 'UNKNOWN'
         return text,None
     if not result['route_confident']:return text,None
     action=result['action'];choices=result['choices']
+    from community_experience import enabled as community_enabled
+    if community_enabled() and action=='resources':
+        from resources import search
+        h.update_user(sender,state='resources_menu')
+        return text,search(text)
     if action=='help':return text,'Here is what you can do on this screen. No changes have been made.\n\n'+current_screen(sender,state)
+    if basic_enabled() and action in {'next_match','previous_matches'} and state in {'directory_detail','buddy_directory'}:
+        from buddy_directory import show,session
+        if state=='directory_detail':return text,show(sender)
+        s=session(sender);return text,show(sender,page=(s['page'] if s else 0)+(1 if action=='next_match' else -1))
     if action=='previous_matches' and (state in {'confirm_match','match_alternatives','match_seen'} or state.startswith('match_existing_')):
         from match_previous import show
         return text,show(sender)

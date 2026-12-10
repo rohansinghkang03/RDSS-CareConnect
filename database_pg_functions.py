@@ -397,8 +397,9 @@ def submit_support_buddy_application(sender, consent_text):
                 raise ValueError("Consent is required to submit.")
             now = connection.execute("SELECT CURRENT_TIMESTAMP").fetchone()[0]
             values = dict(draft)
+            from community_experience import enabled as community_enabled
             values.update(consent=1, consent_text=consent_text, consent_at=now,
-                          verification_required=int(draft["rdss_member"] == "No"))
+                          verification_required=1 if community_enabled() else int(draft["rdss_member"] == "No"))
             columns = ", ".join(SUPPORT_BUDDY_FIELDS)
             placeholders = ", ".join("?" for _ in SUPPORT_BUDDY_FIELDS)
             updates = ", ".join(key + " = excluded." + key for key in SUPPORT_BUDDY_FIELDS)
