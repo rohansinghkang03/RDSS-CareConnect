@@ -17,7 +17,8 @@ def organize(sender,reply,state):
         if value in reply:
             marker='__NAV_PRIVATE_'+nonce+'_'+str(index)+'__';placeholders[marker]=value;reply=reply.replace(value,marker)
     # Merge an existing section rather than appending another one.
-    body,separator,old_section=reply.partition('You can type these other commands too:')
+    parts=re.split(r'(?:You can type these other commands too:|Type these commands:)',reply,maxsplit=1)
+    body=parts[0];old_section=parts[1] if len(parts)>1 else ''
     discovered=re.findall(COMMAND,old_section)
     lines=[]
     primary=[]
@@ -25,7 +26,9 @@ def organize(sender,reply,state):
         line=raw.strip()
         if re.match(r'^(?:Type|Taip) ',line) and re.search(COMMAND,line):
             found=re.findall(COMMAND,line)
-            if found and not (context and context.get('urgent_reply')) and found[0] not in {"'menu'","'back'","'profile'","'status'","'my status'","'notifications off'","'notifications on'","'language'"}:
+            if found and found[0].startswith("'stop chat "):
+                lines.append(raw);continue
+            if found and not (context and context.get('urgent_reply')) and found[0] not in {"'menu'","'back'","'profile'","'resources'","'my chats'","'status'","'my status'","'notifications off'","'notifications on'","'language'"}:
                 primary.append(raw)
             else:discovered.extend(found)
             continue
@@ -58,7 +61,7 @@ def organize(sender,reply,state):
         elif state in {'buddy_directory','directory_detail'}:back='Buddy list'
         elif state.startswith('profile_') or state=='profiling_consent':back='Previous profile screen'
         elif state.startswith('buddy_registration_') and state!='buddy_registration_submitted':back='Previous application step'
-        elif state=='resources_detail':back='Resource categories'
+        elif state=='resources_detail' or state.startswith('resources_') and state!='resources_menu':back='Previous resource menu'
         elif state.startswith(('contact_share_','contact_chat_')):back='Your accepted connections'
         elif state.startswith('match_existing_'):back='Previously shown buddies'
         elif state=='confirm_match':back='Previously shown buddies'
@@ -91,7 +94,7 @@ def organize(sender,reply,state):
             if key not in {c[0] for c in commands}:commands.append((key,LABELS.get(key,key)))
     expanded=bool(context and context.get('expanded_navigation'))
     if state!='admin_pin' and not expanded:
-        commands=commands[:2]+[('help','More commands')]
+        commands=commands[:2]+([('admin logout','Sign out')] if state.startswith('admin_') else [('help','More commands')])
     # Conversational guidance only on non-sensitive choice screens.
     if re.search(r'^\s*[1-9][.]',body,re.M):
         from community_experience import enabled as community_enabled
@@ -106,4 +109,12 @@ def organize(sender,reply,state):
             body=re.sub(r'(?m)^(?=[ \t]*[1-9][.])',lambda _:"Choose one number to confirm your choice.\n\n",body,count=1)
     # Restore protected values exactly; never rewrite a caregiver's saved wording.
     for marker,value in placeholders.items():body=body.replace(marker,value)
-    return body+"\n\nYou can type these other commands too:\n"+'\n'.join("'"+key+"' — "+label for key,label in commands)
+    rows=[]
+    combined_home=bool(commands and commands[0]==('back','Main menu'))
+    for key,label in commands:
+        if combined_home and key=='back':continue
+        if key=='menu':
+            rows.append(("'back', 'main', 'menu': " if combined_home else "'main', 'menu': ")+label)
+        elif key=='admin logout':rows.append("'logout': "+label)
+        else:rows.append("'"+key+"': "+label)
+    return body+"\n\nType these commands:\n"+'\n'.join(rows)

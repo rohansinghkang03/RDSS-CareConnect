@@ -38,10 +38,10 @@ class FeedbackTests(p5.MatchChatTests):
     def test_pin_screen_has_only_cancel_commands_and_no_admin_menu_claim(self):
         self.admin('main_menu')
         reply=base.handlers.handle_message(p5.OUT,'admin login')
-        body,section=reply.split('You can type these other commands too:')
+        body,section=reply.split('Type these commands:')
         self.assertIn('Enter your admin PIN',body)
         self.assertNotIn('admin menu',body.lower());self.assertNotIn('admin logout',reply)
-        self.assertIn("'back' — Cancel login",section);self.assertIn("'menu' — Cancel login",section)
+        self.assertIn("'back': Cancel login",section);self.assertIn("'main', 'menu': Cancel login",section)
 
     def test_command_cleanup_preserves_private_values_but_not_duplicate_hints(self):
         value="My exact words: Type 'menu' when you're ready."
@@ -49,7 +49,7 @@ class FeedbackTests(p5.MatchChatTests):
             protect("'menu'",value)
             text=organize(p5.CARE,value+"\n\nType 'back' or 'menu' for the main menu.\nReply with a number. Type 'menu' to return here.",'main_menu')
         self.assertIn(value,text)
-        body,section=text.split('You can type these other commands too:')
+        body,section=text.split('Type these commands:')
         self.assertNotIn('Reply with a number',body);self.assertNotIn("Type 'back' or",body)
         self.assertLess(section.index("'back'"),section.index("'menu'"))
         self.assertEqual(section.count("'menu'"),1)
@@ -58,7 +58,7 @@ class FeedbackTests(p5.MatchChatTests):
         with conversation('Malay'):
             protect("'menu'")
             reply=organize(p5.CARE,"Profil penjaga saya 💜\n\n1. Semak cadangan\n2. Aktifkan cadangan\n\nPilih satu nombor. Taip 'menu' untuk menu utama.\nTaip 'back' untuk kembali.",'profile_menu')
-        body,section=reply.split('You can type these other commands too:')
+        body,section=reply.split('Type these commands:')
         self.assertNotIn('Taip',body);self.assertNotIn('Pilih satu nombor',body)
         self.assertEqual(section.count("'menu'"),1)
 
@@ -66,8 +66,8 @@ class FeedbackTests(p5.MatchChatTests):
         self.admin()
         for message in ['menu','summary']:
             reply=base.handlers.handle_message(p5.OUT,message)
-            self.assertEqual(reply.count('You can type these other commands too:'),1)
-            body,section=reply.split('You can type these other commands too:')
+            self.assertEqual(reply.count('Type these commands:'),1)
+            body,section=reply.split('Type these commands:')
             self.assertNotIn("Type '",body);self.assertNotIn('Reply with a number',body)
             self.assertIn("Choose a number, or tell me what you need.",body)
             self.assertLess(section.index("'back'"),section.index("'menu'"))

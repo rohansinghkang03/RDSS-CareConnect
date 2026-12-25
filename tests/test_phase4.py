@@ -161,7 +161,7 @@ class Phase4Tests(unittest.TestCase):
             protect('Exact wording')
             base.chat.safe_adapt_message.side_effect=lambda *args,**kw:'corrupt'
             result=render_reply('synthetic-a',"Exact wording\n1. Save\n2. Cancel\nType 'menu'.")
-            self.assertIn('Exact wording',result);self.assertIn('1. Save',result);self.assertIn("'menu'",result)
+            self.assertIn('Exact wording',result);self.assertIn('1) Save',result);self.assertIn("'menu'",result)
 
     def test_main_menu_combined_classification_avoids_a_second_routing_call(self):
         self.classifier.return_value=decision('resources',language=['Malay'],style='casual')
@@ -331,7 +331,7 @@ class Phase4Tests(unittest.TestCase):
         base.database.update_user('synthetic-a',state='ai_chat')
         base.chat.ask_careconnect.return_value="A reply mentioning 'menu' in passing."
         reply=base.handlers.handle_message('synthetic-a','ordinary message')
-        self.assertIn("'resources'",reply);self.assertIn("'profile'",reply)
+        self.assertIn("'help'",reply);self.assertIn("'menu'",reply)
 
     def test_hokkien_defaults_to_readable_romanisation_across_menu_and_digits(self):
         base.database.update_user('synthetic-a',state='profile_menu')
@@ -493,5 +493,5 @@ class Phase4AIContractTests(unittest.TestCase):
             with patch.object(base.chat,'safe_adapt_message',side_effect=lambda *a,**k:'𠮷 漢字'):
                 result=render_reply('synthetic-a',"Saved: 需要情绪支持\n1. Review\nType 'menu'.")
         self.assertIn('需要情绪支持',result)
-        self.assertIn('1. Review',result)
+        self.assertIn('1) Review',result)
         self.assertNotIn('𠮷',result)

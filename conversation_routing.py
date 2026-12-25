@@ -73,6 +73,12 @@ def options_for(state):
         if state=='basic_time':return TIMES
         if state=='basic_review':return {'1':'Save my basic profile','2':'Edit an answer'}
         if state=='directory_detail':return {'1':'Prepare a connection request','2':'Return to the buddy list'}
+    from community_experience import enabled as community_enabled
+    if community_enabled() and state.startswith('resources_'):
+        from resources import CATEGORIES
+        if state=='resources_rdss_menu':return {'1':'Financial schemes','2':'Psychosocial and emotional support','3':'All RDSS resources'}
+        if state=='resources_emotional_menu':return {'1':'Counselling','2':'Siblings support','3':'Marriage counselling','4':'Other caregiver and family support'}
+        return CATEGORIES if state=='resources_menu' else {}
     from handlers import REGISTRATION_OPTIONS,registration_fields
     if state.startswith('contact_share_'):return {'1':'I agree to share my WhatsApp number with this accepted match','2':'Not now; do not share my number'}
     if state=='status_menu':
@@ -98,6 +104,9 @@ def current_screen(sender,state):
                 chosen=preview(sender);s=session(sender)
                 if chosen and s and chosen['buddy_id'] in s['buddy_ids']:return select(sender,s['buddy_ids'].index(chosen['buddy_id'])+1)
             return show(sender)
+    if state.startswith('resources_'):
+        from resources import current_screen as resource_screen
+        return resource_screen(state)
     from database import get_support_buddy_draft
     if state.startswith(('contact_share_','contact_chat_')):
         from match_chat import screen
@@ -153,6 +162,10 @@ def current_screen(sender,state):
 
 def go_back(sender,state):
     import handlers as h
+    if state.startswith('resources_'):
+        from resources import handle
+        reply=handle(sender,'back',state)
+        if reply is not None:return reply
     if state.startswith(('buddy_profile_','buddy_contact_')):
         from buddy_profile import show,current_screen as buddy_screen
         if state=='buddy_profile_confirm':h.update_user(sender,state='buddy_profile_name');return buddy_screen(sender,'buddy_profile_name')
@@ -244,8 +257,14 @@ def prepare(sender,text,user):
     state=user['state'];command=text.strip().casefold();context=current.get()
     from safety_support import relevant,reply as safety_reply
     if relevant(text):return text,safety_reply()
+    # Exact aliases work everywhere, including forms, without AI inference.
+    alias=command.rstrip(' .,!?:;。！，？：；')
+    import hmac
+    pin_matches=state=='admin_pin' and bool(h.ADMIN_PIN) and hmac.compare_digest(text.strip().encode(),h.ADMIN_PIN.encode())
+    if not pin_matches and alias=='main':text=command='menu'
+    elif not pin_matches and alias=='logout' and state.startswith('admin_'):text=command='admin logout'
     # Normalize punctuation only for complete known commands, never private answers or PINs.
-    candidate=command.rstrip(' .,!?:;。！，？：；')
+    candidate=command.rstrip(' .,!?:;。！，？：；)）')
     if state != 'admin_pin' and (candidate in COMMANDS or candidate in {'my chats','buddy profile','previous suggestions','admin login','admin logout','help','full introduction','privacy details'} or re.fullmatch(r'(?:chat|stop chat|requests|request|accept|decline)\s+\d{1,10}',candidate) or (not private_field(state) and re.fullmatch(r'\d{1,2}',candidate))):
         text=candidate
         command=candidate
@@ -315,6 +334,10 @@ def prepare(sender,text,user):
             from buddy_directory import show
             return text,show(sender)
         if command in {'preferences','more','previous','refresh'} and state in {'buddy_directory','directory_detail'}:return text,None
+    if command=='back' and state.startswith('resources_'):
+        from resources import handle
+        resource_reply=handle(sender,text,state)
+        if resource_reply is not None:return text,resource_reply
     if command=='back':return text,go_back(sender,state)
     if command=='help':return text,current_screen(sender,state)
     if command=='my chats' or re.fullmatch(r'(?:chat|stop chat) \d{1,10}',command):return text,None
@@ -374,6 +397,14 @@ def prepare(sender,text,user):
         context.update(language=result['language'],style=style)
     if result['explicit_language_switch'] and use_reply_language and result['language']:
         return text,'Language updated. Your current progress is unchanged.\n\n'+current_screen(sender,state)
+    from community_experience import enabled as community_enabled
+    if community_enabled() and state in {'ai_chat','match_pending','matched','buddy_unavailable'} and result['action']=='ai_chat':return text,None
+    if state in {'ai_chat','match_pending','matched','buddy_unavailable'} and result['action']=='find_buddy':
+        # Wanting to be heard is not a request to abandon a conversation or pending match.
+        explicit_peer_search=(bool(re.search(r'\b(?:find|search|match|look for|another|different|new|cari|padankan)\b',command))
+            and bool(re.search(r'\b(?:buddy|caregiver|person|someone|rakan|penjaga|orang lain)\b',command)))
+        explicit_peer_search=explicit_peer_search or bool(re.search(r'(?:寻找|尋找|找|配对|配對).{0,12}(?:支持伙伴|支持夥伴|支援伙伴|支援夥伴|照顾者|照顧者)|(?:新|另|其他).{0,6}(?:伙伴|夥伴|照顾者|照顧者)|புதிய.{0,20}(?:நண்ப|துணை)',command))
+        if not explicit_peer_search:return text,None
     if result['action']=='urgent' and result['route_confident']:
         # Fixed verified-behaviour message only: no invented helplines, promises or dispatch.
         from community_experience import enabled as community_enabled
@@ -398,9 +429,8 @@ def prepare(sender,text,user):
     action=result['action'];choices=result['choices']
     from community_experience import enabled as community_enabled
     if community_enabled() and action=='resources':
-        from resources import search
-        h.update_user(sender,state='resources_menu')
-        return text,search(text)
+        from resources import start_search
+        return text,start_search(sender,text)
     if action=='help':return text,'Here is what you can do on this screen. No changes have been made.\n\n'+current_screen(sender,state)
     if basic_enabled() and action in {'next_match','previous_matches'} and state in {'directory_detail','buddy_directory'}:
         from buddy_directory import show,session

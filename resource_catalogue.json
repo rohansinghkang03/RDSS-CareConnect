@@ -195,14 +195,18 @@
       "elig": "School placement depends on the student's needs, assessment and admission criteria.",
       "how": "Discuss options with the current school, professionals and MOE/SPED providers.",
       "links": [
-        "https://www.moe.gov.sg/education/special-education"
+        "https://www.moe.gov.sg/special-educational-needs"
       ],
       "checked": "16 Oct 2026",
       "note": "",
       "ver": "",
       "remarks": "",
       "internal": false,
-      "hold": false
+      "hold": false,
+      "original_links": [
+        "https://www.moe.gov.sg/education/special-education"
+      ],
+      "link_reviewed": "24 Dec 2026"
     },
     {
       "kind": "res",
@@ -217,14 +221,18 @@
       "elig": "Income criteria and benefits can change; MOE's 2026 information lists GHI ≤ $4,000 or PCI ≤ $1,000.",
       "how": "Apply online or obtain the form through the child's SPED school; submit to the school.",
       "links": [
-        "https://www.moe.gov.sg/education/special-education/financial-assistance-for-sped-students"
+        "https://www.moe.gov.sg/-/media/files/financial-matters/sped-fas.pdf"
       ],
       "checked": "16 Oct 2026",
       "note": "",
       "ver": "",
       "remarks": "",
       "internal": false,
-      "hold": false
+      "hold": false,
+      "original_links": [
+        "https://www.moe.gov.sg/education/special-education/financial-assistance-for-sped-students"
+      ],
+      "link_reviewed": "24 Dec 2026"
     },
     {
       "kind": "res",
@@ -683,14 +691,18 @@
       "elig": "Means-tested and assessed according to household circumstances; approval and amount are not guaranteed.",
       "how": "Contact the nearest Social Service Office or call the ComCare Hotline 1800-222-0000 (daily, 7am–12 midnight, according to MSF information).",
       "links": [
-        "https://www.msf.gov.sg/what-we-do/financial-assistance"
+        "https://www.msf.gov.sg/what-we-do/comcare"
       ],
       "checked": "16 Oct 2026",
       "note": "",
       "ver": "",
       "remarks": "",
       "internal": false,
-      "hold": false
+      "hold": false,
+      "original_links": [
+        "https://www.msf.gov.sg/what-we-do/financial-assistance"
+      ],
+      "link_reviewed": "24 Dec 2026"
     },
     {
       "kind": "res",
@@ -993,14 +1005,18 @@
       "elig": "The uploaded SWD PDF lists Potong Pasir constituency residency, Singapore Citizen or PR status, gross per-capita monthly household income of $690 or below, and medical need. These thresholds may be outdated.",
       "how": "Contact Viriya Community Services and confirm the current fund, application route and assessment criteria.",
       "links": [
-        "https://viriya.org.sg/our-services/financial-assistance-programme/viriya-mediassist-fund/"
+        "https://viriya.org.sg/service/seniors/"
       ],
       "checked": "16 Oct 2026",
       "note": "",
       "ver": "",
       "remarks": "",
       "internal": false,
-      "hold": false
+      "hold": false,
+      "original_links": [
+        "https://viriya.org.sg/our-services/financial-assistance-programme/viriya-mediassist-fund/"
+      ],
+      "link_reviewed": "24 Dec 2026"
     },
     {
       "kind": "resp",
@@ -1296,14 +1312,18 @@
       "how": "+65 9053 6727 | Contact provider for delivery, installation and rental availability.",
       "addr": "1 Kaki Bukit Road 1, #03-19 Enterprise One, Singapore 415934",
       "links": [
-        "https://www.medicalassistance4u.com/"
+        "https://medicalassistance4u.care/"
       ],
       "checked": "16 Oct 2026",
       "note": "",
       "ver": "",
       "remarks": "",
       "internal": false,
-      "hold": false
+      "hold": false,
+      "original_links": [
+        "https://www.medicalassistance4u.com/"
+      ],
+      "link_reviewed": "24 Dec 2026"
     },
     {
       "kind": "sup",
@@ -1699,14 +1719,18 @@
       "elig": "",
       "how": "Browse the register online. Speak to your treating doctor before considering any trial.",
       "links": [
-        "http://www.hsa.gov.sg/content/hsa/en/health_products_regulation/clinical_trials/overview/clinical_trials_register.html"
+        "https://www.hsa.gov.sg/other-regulations/clinical-trials/clinical-trials-register/"
       ],
       "checked": "10 Dec 2026",
       "note": "",
       "ver": "",
       "remarks": "",
       "internal": false,
-      "hold": false
+      "hold": false,
+      "original_links": [
+        "http://www.hsa.gov.sg/content/hsa/en/health_products_regulation/clinical_trials/overview/clinical_trials_register.html"
+      ],
+      "link_reviewed": "24 Dec 2026"
     },
     {
       "kind": "res",

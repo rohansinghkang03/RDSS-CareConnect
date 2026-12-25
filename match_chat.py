@@ -33,7 +33,7 @@ def screen(sender,request_id,offer=True):
         update_user(sender,state='contact_chat_'+str(request_id))
         context=current.get()
         if context and offer:context['chat_request_id']=request_id
-        opening=('Tap "Chat with your match" to open a separate WhatsApp chat. ' if offer
+        opening=('Tap the chat button below to open a separate WhatsApp chat. ' if offer
                  else "Type 'chat "+str(request_id)+"' to get the button for your separate WhatsApp chat. ")
         return caregiver_message(sender,
             heading+'Your connection is ready. Both of you have agreed to share your WhatsApp numbers. 💜\n\n'

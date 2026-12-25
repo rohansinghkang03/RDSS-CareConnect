@@ -57,12 +57,12 @@ def show_profile(sender, notice=None):
         '2. Enable suggestions / read permission details\n'
         '3. Withdraw permission and delete my profile\n'
         '4. Return to main menu\n'
-        '5. Continue AI Chat\n\n'
+        '5. Continue with CareConnect AI\n\n'
         "Choose a number. Type 'menu' anytime for the main menu."
     )
     from connection_requests import enabled as connection_updates_enabled
     if connection_updates_enabled():
-        template=template.replace('5. Continue AI Chat\n\n','5. Continue AI Chat\n6. My Support Buddy profile / edit display name\n\n')
+        template=template.replace('5. Continue with CareConnect AI\n\n','5. Continue with CareConnect AI\n6. My Support Buddy profile / edit display name\n\n')
     if notice:
         template = notice + '\n\n' + template
     return profile_text(sender, template, values)

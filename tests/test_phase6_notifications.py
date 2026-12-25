@@ -153,9 +153,9 @@ class NotificationTests(p5.MatchChatTests):
 
     def test_command_section_groups_standalone_navigation_without_eating_content(self):
         text=organize(p5.CARE,"A useful answer.\n\nType 'back' for categories, or 'menu' for the main menu.",'resources_detail')
-        self.assertEqual(text.count('You can type these other commands too:'),1)
+        self.assertEqual(text.count('Type these commands:'),1)
         self.assertEqual(text.count("'menu'"),1)
-        self.assertIn('A useful answer.',text);self.assertIn("'back' — Resource categories",text)
+        self.assertIn('A useful answer.',text);self.assertIn("'back': Previous resource menu",text)
 
     def test_notification_migration_repeat_preserves_core_records(self):
         before=self.rows('SELECT sender FROM users ORDER BY sender')

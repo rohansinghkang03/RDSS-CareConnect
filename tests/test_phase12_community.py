@@ -37,7 +37,7 @@ class CommunityTests(unittest.TestCase):
         feedback.delivered(sender,rid)
     def test_hub_menu_reordered_and_talking_does_not_leave_pending_request(self):
         reply=base.handlers.handle_message(p5.CARE,'menu')
-        self.assertIn('2. 📚 Explore resources',reply);self.assertIn('8. 💬 Just talk with CareConnect',reply)
+        self.assertIn('2) 📚 Explore resources',reply);self.assertIn('8) 💬 Just talk with CareConnect',reply)
         self.assertNotIn('Talk to CareConnect AI',reply)
         reply=base.handlers.handle_message(p5.CARE,'2');self.assertIn('Resource Hub',reply)
         base.database.update_user(p5.CARE,state='main_menu')

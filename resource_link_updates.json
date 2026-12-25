@@ -1,0 +1,12 @@
+{
+  "checked": "24 December 2026",
+  "basis": "Current primary-provider pages. Descriptions/eligibility retained from supplied RDSS catalogue; changing a URL does not reverify all service details.",
+  "updates": {
+    "http://www.hsa.gov.sg/content/hsa/en/health_products_regulation/clinical_trials/overview/clinical_trials_register.html": "https://www.hsa.gov.sg/other-regulations/clinical-trials/clinical-trials-register/",
+    "https://viriya.org.sg/our-services/financial-assistance-programme/viriya-mediassist-fund/": "https://viriya.org.sg/service/seniors/",
+    "https://www.moe.gov.sg/education/special-education": "https://www.moe.gov.sg/special-educational-needs",
+    "https://www.moe.gov.sg/education/special-education/financial-assistance-for-sped-students": "https://www.moe.gov.sg/-/media/files/financial-matters/sped-fas.pdf",
+    "https://www.msf.gov.sg/what-we-do/financial-assistance": "https://www.msf.gov.sg/what-we-do/comcare",
+    "https://www.medicalassistance4u.com/": "https://medicalassistance4u.care/"
+  }
+}

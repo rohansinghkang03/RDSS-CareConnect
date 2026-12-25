@@ -83,7 +83,7 @@ class Phase2Tests(unittest.TestCase):
         with connect() as conn:
             with conn.cursor() as cur:
                 cur.execute('TRUNCATE users CASCADE')
-                cur.execute('TRUNCATE whatsapp_receipts, conversation_messages')
+                cur.execute('TRUNCATE whatsapp_receipts, conversation_messages CASCADE')
                 cur.execute('TRUNCATE support_buddy_applications, support_buddy_drafts, match_requests, match_previews, admin_review_events RESTART IDENTITY CASCADE')
         database.create_user('synthetic-a')
         database.create_user('synthetic-b')
@@ -312,7 +312,7 @@ class Phase2Tests(unittest.TestCase):
         self.assertIn('Synthetic AI reply', handlers.handle_message('synthetic-a','Hello Mixed CASE'))
         chat.ask_careconnect.assert_called_once_with('synthetic-a','Hello Mixed CASE')
         database.update_user('synthetic-a', state='resources_menu')
-        self.assertIn('You can type these other commands too:', handlers.handle_message('synthetic-a','1'))
+        self.assertIn('Type these commands:', handlers.handle_message('synthetic-a','1'))
         database.update_user('synthetic-a', state='main_menu')
         self.pending()
         self.assertIn('withdrawn', handlers.handle_message('synthetic-a','withdraw profile consent'))
@@ -375,7 +375,7 @@ class Phase2Tests(unittest.TestCase):
     def test_main_menu_profile_status_and_language_are_visible(self):
         chat.get_matching_language_example.return_value='English'
         menu=handlers.handle_message('synthetic-a','menu')
-        for label in ('6. 👤 My profile','7. 📋 My request','8. 🌐 Change language'):
+        for label in ('6) 👤 My profile','7) 📋 My request','8) 🌐 Change language'):
             self.assertIn(label,menu)
         profile=handlers.handle_message('synthetic-a','6')
         self.assertIn('Not enabled',profile)
@@ -409,7 +409,7 @@ class Phase2Tests(unittest.TestCase):
         self.assertIn('Evening support',saved)
         self.assertNotIn('Evening support',handlers.handle_message('synthetic-b','profile'))
         confirmation=handlers.handle_message('synthetic-a','3')
-        self.assertIn('1. Yes, withdraw',confirmation)
+        self.assertIn('1) Yes, withdraw',confirmation)
         self.assertEqual(analytics.get_profiling_consent('synthetic-a'),'granted')
         self.assertIn('cancelled',handlers.handle_message('synthetic-a','2'))
         self.assertIn('Evening support',handlers.handle_message('synthetic-a','profile'))
@@ -442,7 +442,7 @@ class Phase2Tests(unittest.TestCase):
         chat.safe_adapt_message.side_effect=lambda message,*a,**k: 'broken translation'
         result=handlers.handle_message('synthetic-a','profile')
         self.assertIn(exact,result)
-        self.assertIn('3. Withdraw permission',result)
+        self.assertIn('3) Withdraw permission',result)
         self.assertEqual(profile_navigation.profile_text('synthetic-a','__ONE__ __TWO__',
                          {'__ONE__':'__TWO__','__TWO__':'exact'}),'__TWO__ exact')
 
@@ -467,7 +467,7 @@ class Phase2Tests(unittest.TestCase):
             with self.assertLogs(profile_navigation.__name__,level='WARNING') as logs:
                 result=handlers.handle_message('synthetic-a','1')
         self.assertIn('temporarily unavailable',result)
-        self.assertIn('3. Withdraw permission',result)
+        self.assertIn('3) Withdraw permission',result)
         self.assertNotIn('private diagnostic',' '.join(logs.output))
         self.assertEqual(analytics.get_profiling_consent('synthetic-a'),'granted')
 
@@ -496,7 +496,7 @@ class Phase2Tests(unittest.TestCase):
         result=handlers.handle_message('synthetic-a','A normal message')
         self.assertIn('Private caregiver-specific reply',result)
         self.assertIn("'menu'",result)
-        self.assertIn("'profile'",result)
+        self.assertIn("'help'",result)
         self.assertTrue(seen)
         self.assertTrue(all('Private caregiver-specific reply' not in text for text in seen))
 
@@ -753,7 +753,7 @@ class Phase2Tests(unittest.TestCase):
     def test_incoming_buddy_requests_are_visible_through_status_menu(self):
         request_id=self.prepare_actual_buddy_request()
         menu=handlers.handle_message('synthetic-b','my status')
-        self.assertIn('4. Incoming buddy connection requests',menu)
+        self.assertIn('4) Incoming buddy connection requests',menu)
         inbox=handlers.handle_message('synthetic-b','4')
         self.assertIn('Request #'+str(request_id),inbox)
         self.assertIn('accept '+str(request_id),inbox)

@@ -19,7 +19,7 @@ MALAY_PROFILE_LINES = {
     '2. Enable suggestions / read permission details': '2. Aktifkan cadangan / baca butiran kebenaran',
     '3. Withdraw permission and delete my profile': '3. Tarik balik kebenaran dan padam profil saya',
     '4. Return to main menu': '4. Kembali ke menu utama',
-    '5. Continue AI Chat': '5. Teruskan Sembang AI',
+    '5. Continue with CareConnect AI': '5. Teruskan Sembang AI',
     "Choose a number. Type 'menu' anytime for the main menu.": "Pilih nombor. Taip 'menu' pada bila-bila masa untuk kembali ke menu utama.",
     'Withdrawal cancelled. Your profile permission and saved information are unchanged.': 'Penarikan balik kebenaran dibatalkan. Kebenaran profil dan maklumat yang disimpan tidak berubah.',
     'Your permission for AI-assisted caregiver profiling has been withdrawn. 💜': 'Kebenaran anda untuk pemprofilan penjaga dengan bantuan AI telah ditarik balik. 💜',

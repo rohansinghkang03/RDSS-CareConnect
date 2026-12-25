@@ -901,10 +901,11 @@ def get_admin_review_events(application_id):
 def review_support_buddy_application(application_id, action, notes, actor, version, verifier_name=None):
     from connection_requests import enabled
     named_verification = enabled()
-    if named_verification and action == "verify":
+    if action=="verify_approve" and not named_verification:raise ValueError("Named verification is required.")
+    if named_verification and action in {"verify", "verify_approve"}:
         from admin_verification import validate_name
         verifier_name = validate_name(verifier_name or "")
-    if action not in ("notes", "verify", "approve", "reject"):
+    if action not in ("notes", "verify", "verify_approve", "approve", "reject"):
         raise ValueError("Unknown review action.")
     if len(notes) > 4000:
         raise ValueError("Please keep notes to 4,000 characters or fewer.")
@@ -927,19 +928,20 @@ def review_support_buddy_application(application_id, action, notes, actor, versi
                 raise ValueError("This applicant does not need extra verification.")
             if action == "verify" and row["verified_at"] and (not named_verification or row["verified_by_name"]):
                 raise ValueError("Verification is already complete.")
-            if action == "approve":
-                if named_verification and (not row["verified_at"] or not row["verified_by_name"]):
+            if action in {"approve", "verify_approve"}:
+                if named_verification and action != "verify_approve" and (not row["verified_at"] or not row["verified_by_name"]):
                     raise ValueError("Complete verification and record the verifying administrator name before approving.")
-                if row["verification_required"] and not row["verified_at"]:
+                if action != "verify_approve" and row["verification_required"] and not row["verified_at"]:
                     raise ValueError("Complete non-member verification before approving.")
                 if not row["consent"] or not row["consent_at"] or not row["consent_text"]:
                     raise ValueError("The applicant must give consent before approval.")
             updates = {"admin_notes": notes, "review_version": version + 1}
             now = connection.execute("SELECT CURRENT_TIMESTAMP").fetchone()[0]
-            if action == "verify":
+            if action in {"verify", "verify_approve"}:
                 updates.update(verified_at=now, verified_by=actor)
                 if named_verification:
                     updates["verified_by_name"] = verifier_name
+                if action == "verify_approve":updates.update(status="approved",reviewed_at=now,reviewed_by=actor)
             elif action in ("approve", "reject"):
                 updates.update(status="approved" if action == "approve" else "rejected",
                                reviewed_at=now, reviewed_by=actor)
@@ -949,11 +951,13 @@ def review_support_buddy_application(application_id, action, notes, actor, versi
             )
             connection.execute(
                 "INSERT INTO admin_review_events (application_id, action, actor, notes) VALUES (?, ?, ?, ?)",
-                (application_id, action, actor, ("Verified by: " + verifier_name + "\n" + notes) if named_verification and action == "verify" else notes)
+                (application_id, "verify" if action=="verify_approve" else action, actor, ("Verified by: " + verifier_name + "\n" + notes) if named_verification and action in {"verify", "verify_approve"} else notes)
             )
-            if action in {'approve','reject','verify'}:
+            if action=='verify_approve':
+                connection.execute("INSERT INTO admin_review_events (application_id,action,actor,notes) VALUES (?, 'approve', ?, ?)", (application_id,actor,'Approved with named verification'))
+            if action in {'approve','reject','verify','verify_approve'}:
                 from notifications import enqueue
-                event={'approve':'application_approved','reject':'application_rejected','verify':'application_verified'}[action]
+                event={'approve':'application_approved','reject':'application_rejected','verify':'application_verified','verify_approve':'application_approved'}[action]
                 enqueue(connection,row['sender'],event,application_id,str(application_id)+':'+str(version+1))
     finally:
         connection.close()

@@ -616,6 +616,12 @@ Keep every __CC_...__ / __PROFILE_...__ placeholder EXACTLY once, unchanged.
 Preserve ALL numbered options in the same order, with the same actions and numbers.
 Preserve literal commands such as 'menu', 'profile', 'my status' and 'language'.
 Translate ALL notices, validation errors, cancellations, headings and navigation.
+Use natural everyday wording, especially in Malay: write as a warm, fluent Singaporean speaker.
+Avoid literal English sentence structure. Keep tone consistent. Never delete list numbers.
+For Malay time labels: Morning = pagi; Afternoon = petang; Evening = waktu malam;
+Weekends = hujung minggu. Do not turn Evening into afternoon or a broader time range.
+For resources, describe what the supplied service does directly; do not add generic doubts
+or repeated instructions to verify everything. Keep actual eligibility criteria and version labels.
 Use the requested language/style even when the message being translated is English.
 Do not translate text inside protected placeholders. No Markdown/code fences.
 Return ONLY the adapted interface text. If unable, return the source unchanged.

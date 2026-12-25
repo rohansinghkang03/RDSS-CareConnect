@@ -16,11 +16,13 @@ def get(sender):
         r=c.execute('SELECT * FROM basic_profiles WHERE sender=?',(sender,)).fetchone();return dict(r) if r else None
     finally:c.close()
 def language_set(value):
+    value=unicodedata.normalize('NFKC',value).strip()
+    value=''.join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in value)
     aliases={'english':'English','英语':'English','英語':'English','mandarin':'Mandarin','chinese':'Mandarin','中文':'Mandarin','华语':'Mandarin','華語':'Mandarin','malay':'Malay','melayu':'Malay','bahasa melayu':'Malay','bahasa malaysia':'Malay','tamil':'Tamil','தமிழ்':'Tamil'}
     value=re.sub(r'^(?:i (?:can |only )?speak|i am comfortable (?:speaking|with)|saya (?:boleh )?(?:cakap|berbahasa))\s+', '', value.strip(),flags=re.I)
     value=re.sub(r'\bsinglish(?:\s+malay)?\b',lambda m:'English, Malay' if 'malay' in m[0].lower() else 'English',value,flags=re.I)
     if re.fullmatch(r'[1-5](?:[\s,]+[1-5])*',value):value=re.sub(r'\s+',',',value)
-    parts=re.split(r'\s*(?:[|,，、;/&\n]|\band\b|\bdan\b)\s*',value.strip(),flags=re.I)
+    parts=re.split(r'\s*(?:[|,，、،;/&\n]|\band\b|\bdan\b)\s*',value.strip(),flags=re.I)
     result=[]
     for part in parts:
         part=part.strip()

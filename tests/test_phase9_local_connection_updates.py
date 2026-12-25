@@ -47,7 +47,7 @@ class LocalConnectionUpdates(unittest.TestCase):
         reply=base.handlers.handle_message(p5.BUD,'accept '+str(rid))
         from match_chat import ChatReply
         self.assertIsInstance(reply,ChatReply)
-        self.assertNotIn('1. I agree to share',reply)
+        self.assertNotIn('1) I agree to share',reply)
         self.assertEqual(store.inspect(p5.CARE,rid)['state'],'ready')
         self.assertEqual(self.rows('SELECT sender,decision FROM match_chat_permissions ORDER BY sender'),[(p5.CARE,'granted'),(p5.BUD,'granted')])
         self.assertEqual(base.analytics.get_profiling_consent(p5.CARE),'not_given')
@@ -155,7 +155,7 @@ class LocalConnectionUpdates(unittest.TestCase):
             _,row=base.database.create_selected_match_request(p5.CARE)
             base.database.respond_to_buddy_request(p5.BUD,row['id'],'accepted')
             reply=base.handlers.handle_message(p5.CARE,'how do i agree to share my whatsapp message')
-        self.assertIn('1. I agree to share my WhatsApp number',reply)
+        self.assertIn('1) I agree to share my WhatsApp number',reply)
         self.assertEqual(self.rows('SELECT * FROM match_chat_permissions'),[])
 
     def test_inbox_commands_have_correct_navigation_and_no_duplicate_sender(self):
@@ -262,13 +262,13 @@ class LocalConnectionUpdates(unittest.TestCase):
         from notification_messages import render
         reply=organize(p5.BUD,render('connection_request'),'main_menu')
         self.assertTrue(reply.startswith("Type 'requests'"))
-        self.assertLess(reply.index("Type 'requests'"),reply.index('You can type these other commands too:'))
+        self.assertLess(reply.index("Type 'requests'"),reply.index('Type these commands:'))
 
     def test_match_yes_reminder_is_short_and_keeps_explicit_choice(self):
         self.preview()
         reply=base.handlers.handle_message(p5.CARE,'yes')
         self.assertIn('Synthetic Buddy',reply)
-        self.assertIn('1. Continue',reply);self.assertIn('2. Show someone else',reply)
+        self.assertIn('1) Continue',reply);self.assertIn('2) Show someone else',reply)
         self.assertNotIn('Support: ',reply)
         self.assertEqual(self.rows('SELECT * FROM match_requests'),[])
 
@@ -279,7 +279,7 @@ class LocalConnectionUpdates(unittest.TestCase):
         self.assertEqual(base.database.get_user(p5.CARE)['state'],'confirm_match')
         self.assertEqual(self.rows('SELECT * FROM match_requests'),[])
         short=base.handlers.handle_message(p5.CARE,'yes')
-        section=short.split('You can type these other commands too:')[1]
+        section=short.split('Type these commands:')[1]
         self.assertEqual(len(section.strip().splitlines()),3)
         self.assertIn("'help'",section)
         self.classifier.assert_not_called()

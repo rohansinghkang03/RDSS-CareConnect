@@ -22,7 +22,7 @@ class ReleaseStressTests(unittest.TestCase):
     def test_personal_greeting_preserves_all_options_and_private_name(self):
         reply=base.handlers.handle_message(p5.CARE,'menu')
         self.assertIn('Hello Synthetic Caregiver!',reply)
-        for i in range(1,9):self.assertIn(str(i)+'.',reply)
+        for i in range(1,9):self.assertIn(str(i)+')',reply)
         self.assertNotIn('Private real name',reply)
     def test_complete_application_verification_and_approval_use_separate_real_name(self):
         self.profile(p5.OTHER,'Public Nickname','Malay|English')
@@ -40,9 +40,9 @@ class ReleaseStressTests(unittest.TestCase):
         with patch.object(base.handlers,'ADMIN_PHONE_NUMBERS',frozenset({p5.OUT})),patch.object(base.handlers,'ADMIN_PIN','Synthetic-PIN'):
             base.handlers.handle_message(p5.OUT,'admin login');base.handlers.handle_message(p5.OUT,'Synthetic-PIN')
             base.handlers.handle_message(p5.OUT,'1');reply=base.handlers.handle_message(p5.OUT,'1')
-            self.assertNotIn('1. Approve',reply)
+            self.assertNotIn('1) Approve',reply)
             base.handlers.handle_message(p5.OUT,'3');base.handlers.handle_message(p5.OUT,'Synthetic Administrator')
-            reply=base.handlers.handle_message(p5.OUT,'1');self.assertIn('1. Approve',reply)
+            reply=base.handlers.handle_message(p5.OUT,'1');self.assertIn('1) Approve',reply)
             base.handlers.handle_message(p5.OUT,'1')
         self.assertEqual(base.database.get_support_buddy_application(p5.OTHER)['status'],'approved')
         listing=directory.show(p5.CARE,fresh=True)

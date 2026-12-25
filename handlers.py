@@ -386,6 +386,7 @@ def admin_application_detail(application_id):
     details=[line for line in lines[2:] if line not in status_lines and line not in actions and line.strip() and not line.startswith('For approval,')]
     from community_experience import enabled as community_enabled
     if community_enabled():
+        actions=[line.replace('3. Mark verification complete','3. Verify and approve') for line in actions]
         details=[line for line in details if not line.startswith('RDSS member:')]
         details.insert(2,'Verification phone: +'+application['sender'])
     return "\n".join(['Support Buddy application',*status_lines,'',*actions,'Choose the number shown to make a decision.','',*details])
@@ -1565,6 +1566,9 @@ def _handle_message(sender, text):
             from community_experience import enabled as community_enabled
             if community_enabled():
                 update_user(sender,state='ai_chat')
+                if not original_text.isdigit():
+                    from community_experience import talk
+                    return talk(sender,original_text)
                 return "I'm here with you. 💜 Tell me what's on your mind. You can keep talking here while waiting for a buddy. Type 'menu' whenever you want the options."
             update_user(
                 sender,
@@ -1596,9 +1600,8 @@ def _handle_message(sender, text):
         elif text == "3":
             from community_experience import enabled as community_enabled
             if community_enabled() and not original_text.isdigit():
-                from resources import search
-                update_user(sender,state='resources_menu')
-                return search(original_text)
+                from resources import start_search
+                return start_search(sender,original_text)
             update_user(
                 sender,
                 state="resources_menu"

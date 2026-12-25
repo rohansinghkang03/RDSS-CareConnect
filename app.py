@@ -33,6 +33,10 @@ def process_message(message):
     digest = hashlib.sha256(identifier.encode()).hexdigest()
     connection = get_connection()
     try:
+        from reply_recovery import enabled as recovery_enabled
+        if recovery_enabled():
+            from reply_recovery import process
+            return process(connection,message,digest,handle_message,send_message)
         with connection:
             with connection.cursor() as cursor:
                 cursor.execute("INSERT INTO whatsapp_receipts(message_hash,status) VALUES (%s,'processing') ON CONFLICT DO NOTHING RETURNING message_hash", (digest,))
@@ -124,6 +128,17 @@ def home():
 
 @app.get('/health')
 def health():
+    from reply_recovery import enabled as recovery_enabled
+    if recovery_enabled():
+        recovery_connection=None
+        try:
+            recovery_connection=get_connection()
+            with recovery_connection,recovery_connection.cursor() as cur:
+                cur.execute("SELECT to_regclass('whatsapp_reply_recovery') IS NOT NULL")
+                if not cur.fetchone()[0]:return {'status':'unavailable','reply_recovery':'unavailable'},503
+        except Exception:return {'status':'unavailable','reply_recovery':'unavailable'},503
+        finally:
+            if recovery_connection:recovery_connection.close()
     if os.getenv('REPORTING_ENABLED','').lower()!='true':
         return {'status':'ok','reporting':'disabled'},200
     from pathlib import Path

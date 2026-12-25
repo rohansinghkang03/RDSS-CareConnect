@@ -1,0 +1,77 @@
+{
+  "source": "CareConnect Beta Feedback 1.pdf, page 9; amounts/dates pending RDSS confirmation",
+  "items": [
+    {
+      "org": "Medical Intervention Subsidy (MIS)",
+      "what": "Medical consumables, treatments and equipment.",
+      "links": [
+        "https://rdss.org.sg/wp-content/uploads/2026/06/MIS_Application-Form_FY26.pdf",
+        "https://rdss.org.sg/wp-content/uploads/2026/06/MIS_Guide_FY26.pdf"
+      ],
+      "link_labels": [
+        "Download form (supplied version)",
+        "View guide (supplied version)"
+      ]
+    },
+    {
+      "org": "Power For Life (PFL)",
+      "what": "For patients using a ventilator 24 hours a day.",
+      "links": [
+        "https://rdss.org.sg/wp-content/uploads/2026/06/PFL_Application-Form_FY26.pdf",
+        "https://rdss.org.sg/wp-content/uploads/2026/06/PFL_Guide_FY26.pdf"
+      ],
+      "link_labels": [
+        "Download form (supplied version)",
+        "View guide (supplied version)"
+      ]
+    },
+    {
+      "org": "Special Formula Subsidy (SFS)",
+      "what": "For formula milk prescribed for metabolic disorders.",
+      "links": [
+        "https://rdss.org.sg/wp-content/uploads/2026/06/SFS_Application-Form_FY26.pdf",
+        "https://rdss.org.sg/wp-content/uploads/2026/06/SFS_Guide_FY26.pdf"
+      ],
+      "link_labels": [
+        "Download form (supplied version)",
+        "View guide (supplied version)"
+      ]
+    },
+    {
+      "org": "Optical/Dental Subsidy (ODS)",
+      "what": "Eye- and dental-related claims.",
+      "links": [
+        "https://rdss.org.sg/wp-content/uploads/2026/06/ODS_Application-Form_FY26.pdf",
+        "https://rdss.org.sg/wp-content/uploads/2026/06/ODS_Guide_FY26.pdf"
+      ],
+      "link_labels": [
+        "Download form (supplied version)",
+        "View guide (supplied version)"
+      ]
+    },
+    {
+      "org": "Therapy Support Subsidy (TSS)",
+      "what": "Physiotherapy, occupational therapy and speech-language therapy. The supplied scheme description excludes mental health therapies.",
+      "links": [
+        "https://rdss.org.sg/wp-content/uploads/2026/06/TSS_Application_FY26.pdf",
+        "https://rdss.org.sg/wp-content/uploads/2026/06/TSS_Guide_FY26.pdf"
+      ],
+      "link_labels": [
+        "Download form (supplied version)",
+        "View guide (supplied version)"
+      ]
+    },
+    {
+      "org": "VitalCare Support Subsidy (VSS)",
+      "what": "Last-line funding for eligible high-cost equipment and devices, including breathing support, feeding pumps, hoists and specialised mobility/bathing equipment.",
+      "links": [
+        "https://rdss.org.sg/wp-content/uploads/2025/11/VSS-Application-Form_12Oct25.pdf",
+        "https://rdss.org.sg/wp-content/uploads/2026/03/VitalCare-Support-Subsidy_V4_29-March-2026.pdf"
+      ],
+      "link_labels": [
+        "Download form (supplied version)",
+        "View guide (supplied version)"
+      ]
+    }
+  ]
+}
